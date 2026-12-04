@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Deniz Demirasal · Direct Dynamic — Dijital ekosistem sunumu</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
@@ -1260,7 +1260,7 @@
 .e-app-ders .ds-video img{object-position:50% 53%}
 .e-app-ders .ds-perde{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,15,17,.55) 0,rgba(15,15,17,0) 30%,rgba(15,15,17,0) 58%,rgba(15,15,17,.72) 100%)}
 .e-app-ders .ds-ust{position:absolute;top:58px;left:16px;right:16px;display:flex;justify-content:space-between}
-.e-app-ders .ds-ust span{width:38px;height:38px;border-radius:50%;background:rgba(15,15,17,.38);backdrop-filter:blur(8px);display:grid;place-items:center}
+.e-app-ders .ds-ust span{width:38px;height:38px;border-radius:50%;background:rgba(15,15,17,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center}
 .e-app-ders .ds-ust svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.6}
 .e-app-ders .ds-oyn{position:absolute;left:50%;top:146px;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
 .e-app-ders .ds-oyn svg{width:22px;height:22px;fill:var(--ink);margin-left:3px}
@@ -1422,6 +1422,7 @@
 #kapak .kaydir-ipucu::before{content:"";width:1px;height:34px;background:linear-gradient(var(--pembe),transparent)}
 #kapak .kapak-alt{align-items:center}
 @media print{#kapak .kaydir-ipucu,#kapak .ekranda{display:none}}
+@media (max-width:1180px){#kapak .ekranda{display:none}}
 @media (max-width:980px){#kapak .kapak-sag{height:420px;transform:scale(.62);transform-origin:top left;width:160%}}
 </style>
 <section class="bolum gece kapak-b" id="kapak" data-baslik="Kapak">
@@ -1429,7 +1430,7 @@
 <div class="ic genis" style="display:flex;flex-direction:column;flex:1;width:100%">
   <div class="kapak-ust">
     <img src="foto/tm-marka-yatay.png" alt="TasarımMania Creative Agency">
-    <span class="mono soluk" style="font-size:13px">Tekliften önce sunum · 4 Aralık 2026</span>
+    <span class="mono soluk" style="font-size:13px">Tekliften önce sunum · 4&nbsp;Aralık&nbsp;2026</span>
   </div>
   <div class="kapak-govde">
     <div class="kapak-sol">
@@ -2527,6 +2528,10 @@
   #pazar .pz-merkez{width:120px}
   #pazar .pz-merkez b{font-size:18px}
   #pazar table.pz-tablo{width:1112px}
+  #pazar .pz-tablo td:first-child:not([colspan]){position:sticky;left:0;z-index:1;background:var(--beyaz);box-shadow:1px 0 0 var(--cizgi)}
+  #pazar .pz-tablo th:first-child{position:sticky;left:0;z-index:2}
+  #pazar .pz-tablo tr.pz-grup td>span{position:sticky;left:18px}
+  #pazar .tablo-kap{background:linear-gradient(to left,var(--beyaz) 30%,rgba(255,255,255,0)) right center/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.18),rgba(0,0,0,0)) right center/14px 100% no-repeat scroll,var(--beyaz)}
 }
 @media (max-width:520px){
   #pazar .pz-turler{grid-template-columns:1fr}
@@ -2570,7 +2575,7 @@
         <colgroup><col style="width:148px"><col style="width:104px"><col style="width:90px"><col style="width:90px"><col style="width:76px"><col style="width:98px"><col style="width:84px"><col style="width:166px"><col style="width:146px"><col style="width:110px"></colgroup>
         <thead><tr><th>Ad</th><th>Tür</th><th>Canlı ders</th><th>Kayıtlı video</th><th>Program</th><th>Rezervasyon</th><th>Topluluk</th><th>Gelir modeli</th><th>Fiyat</th><th>Mağaza puanı</th></tr></thead>
         <tbody>
-          <tr class="pz-grup"><td colspan="10">Eğitmen markalı uygulamalar</td></tr>
+          <tr class="pz-grup"><td colspan="10"><span>Eğitmen markalı uygulamalar</span></td></tr>
           <tr><td>The Sculpt Society<small>Megan Roup</small></td><td>Eğitmen markası</td>
             <td class="o"><i class="pz-m v"></i><span class="pz-gz">var</span><small>haftalık program</small></td>
             <td class="o"><i class="pz-m v"></i><span class="pz-gz">var</span><small>1.000+</small></td>
@@ -2617,7 +2622,7 @@
             <td class="f">24,99 $/ay<sup class="k">6</sup><small>224,91 $/yıl</small></td>
             <td class="p">4,9 · 10 B<sup class="k">7</sup></td></tr>
 
-          <tr class="pz-grup"><td colspan="10">Kütüphane platformları</td></tr>
+          <tr class="pz-grup"><td colspan="10"><span>Kütüphane platformları</span></td></tr>
           <tr><td>Glo</td><td>Kütüphane, çok eğitmen</td>
             <td class="o"><i class="pz-m k"></i><span class="pz-gz">kısmen</span><small>yıllıkta canlı atölye</small></td>
             <td class="o"><i class="pz-m v"></i><span class="pz-gz">var</span><small>12.500+</small></td>
@@ -2646,7 +2651,7 @@
             <td class="f">Üyelik ücretsiz<sup class="k">13</sup><small>önceden 12 $/ay</small></td>
             <td class="p">4,9 · 35 B<sup class="k">12</sup></td></tr>
 
-          <tr class="pz-grup"><td colspan="10">Stüdyo yazılımlarının markalı uygulamaları (stüdyo öder, puan yok)</td></tr>
+          <tr class="pz-grup"><td colspan="10"><span>Stüdyo yazılımlarının markalı uygulamaları (stüdyo öder, puan yok)</span></td></tr>
           <tr><td>Mindbody</td><td>Stüdyo yazılımı</td>
             <td class="o"><i class="pz-m k"></i><span class="pz-gz">kısmen</span><small>stüdyo dersi</small></td>
             <td class="o"><i class="pz-m y"></i><span class="pz-gz">açıklamada yok</span></td>
@@ -2675,7 +2680,7 @@
             <td class="f">Teklif usulü<sup class="k">16–19</sup></td>
             <td class="p">—</td></tr>
 
-          <tr class="pz-grup"><td colspan="10">İçerik üreticisi uygulama kurucuları (üretici öder, puan yok)</td></tr>
+          <tr class="pz-grup"><td colspan="10"><span>İçerik üreticisi uygulama kurucuları (üretici öder, puan yok)</span></td></tr>
           <tr><td>Uscreen</td><td>Uygulama kurucusu</td>
             <td class="o"><i class="pz-m v"></i><span class="pz-gz">var</span><small>her planda</small></td>
             <td class="o"><i class="pz-m v"></i><span class="pz-gz">var</span></td>
@@ -2704,7 +2709,7 @@
             <td class="f">179 $/ay<sup class="k">22</sup><small>giriş planı</small></td>
             <td class="p">—</td></tr>
 
-          <tr class="pz-grup tr"><td colspan="10">Türkiye</td></tr>
+          <tr class="pz-grup tr"><td colspan="10"><span>Türkiye</span></td></tr>
           <tr><td>Urban Active<small>Mat Sportif</small></td><td>Stüdyo zinciri uygulaması</td>
             <td class="o"><i class="pz-m v"></i><span class="pz-gz">var</span><small>online + stüdyo</small></td>
             <td class="o"><i class="pz-m v"></i><span class="pz-gz">var</span></td>
@@ -5283,6 +5288,7 @@
   #teknik table.yig-m td:first-child{font-family:var(--f-baslik);font-weight:400;font-size:23px;line-height:1.2;padding-top:14px}
   #teknik table.yig-m td:first-child::before{display:none}
 }
+@media (min-width:981px){#teknik table.tablo th:first-child,#teknik table.tablo td:first-child{width:155px}}
 </style>
 
 <section class="bolum" id="teknik" data-baslik="Altyapı ve mağazalar">
@@ -6049,7 +6055,7 @@
 #fikirler .fk .soru{margin-top:14px;font-size:15px;line-height:1.5}
 #fikirler .fk .not{margin-top:14px;font-size:14.5px;line-height:1.5}
 #fikirler .meta{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px}
-#fikirler .fk-foto{margin:-30px -30px 0;overflow:hidden;background:var(--sis);aspect-ratio:16/9}
+#fikirler .fk-foto{margin:-30px -30px 0;overflow:hidden;background:var(--sis);aspect-ratio:16/9;width:calc(100% + 60px)}
 #fikirler .fk-foto img{width:100%;height:100%;object-fit:cover}
 #fikirler .fk.uzar .fk-foto{position:relative;flex:1 1 0;aspect-ratio:auto;min-height:var(--min,260px)}
 #fikirler .fk.uzar .fk-foto img{position:absolute;inset:0}
@@ -6195,12 +6201,13 @@
   #fikirler .grup{grid-template-columns:1fr;gap:6px;margin-top:64px}
   #fikirler .grup h3{font-size:34px;white-space:normal}
   #fikirler .fk{padding:24px}
-  #fikirler .fk-foto{margin:-24px -24px 0}
+  #fikirler .fk-foto{margin:-24px -24px 0;width:calc(100% + 48px)}
   #fikirler .fk.uzar .fk-foto{flex:none;aspect-ratio:16/9;min-height:0}
   #fikirler .fk .adimlar>div{padding:0 0 18px 54px}
   #fikirler .mn span{display:none}
   #fikirler .mn,#fikirler .mn.sol,#fikirler .mn:not(.sol){transform:translate(-50%,50%)}
   #fikirler .mn i{width:26px;height:26px;font-size:11px}
+  #fikirler .mn{padding:9px}
   #fikirler .ceyrek{font-size:12px;line-height:1.25;white-space:normal;max-width:calc(50% - 24px)}
   #fikirler .ceyrek.c1,#fikirler .ceyrek.c2{top:6px}
   #fikirler .ic2.lis{grid-template-columns:1fr;gap:6px}
@@ -6889,18 +6896,25 @@
     });
   }
   window.addEventListener('load',kayHesapla);
-  // fareyle eğim
+  // fareyle eğim (dokunmatikte ve "Hareketi azalt" açıkken yok)
+  var azHareket=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   document.querySelectorAll('.sahne').forEach(function(s){
     var t=s.querySelectorAll('.tilt');
     s.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse'||azHareket) return;
       var r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       t.forEach(function(el){el.style.transform='rotateX('+(6-y*10)+'deg) rotateY('+(x*22)+'deg)';});
     });
     s.addEventListener('pointerleave',function(){t.forEach(function(el){el.style.transform='';});});
   });
+  // ekran dışındaki sahnelerin animasyonu durur (telefon pili)
+  if('IntersectionObserver' in window){
+    var gozcu=new IntersectionObserver(function(g){g.forEach(function(e){e.target.classList.toggle('uyu',!e.isIntersecting);});},{rootMargin:'300px 0px'});
+    document.querySelectorAll('.sahne').forEach(function(s){gozcu.observe(s);});
+  }
   // prototip: data-git ile ekran değiştir
   document.querySelectorAll('.proto').forEach(function(p){
-    var dugmeler=p.parentElement.querySelectorAll('.proto-dugmeler button');
+    var dugmeler=(p.closest('.cihaz-kol')||p.parentElement).querySelectorAll('.proto-dugmeler button');
     function git(id){
       var hedef=p.querySelector('.sayfa[data-ekran="'+id+'"]'); if(!hedef) return;
       p.querySelectorAll('.sayfa').forEach(function(s){s.classList.toggle('aktif',s===hedef);});
