@@ -214,7 +214,8 @@ sup.k{font:500 11px var(--f-mono);color:var(--pembe);margin-left:1px}
 
 /* uzun sayfaların cihaz içinde kendiliğinden kayması (JS --kay değerini koyar) */
 .kaydir{animation:kaydir var(--sure,22s) cubic-bezier(.45,.05,.55,.95) infinite alternate;will-change:transform}
-.sahne:hover .kaydir,.kaydir.dur{animation-play-state:paused}
+.kaydir.dur{animation-play-state:paused}
+@media (hover:hover){.sahne:hover .kaydir{animation-play-state:paused}}
 .sahne.uyu .kaydir,.sahne.uyu .yuzer,.sahne.uyu .e-mobil-ana .cubuk{animation-play-state:paused}
 @keyframes kaydir{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(var(--kay,0px))}}
 
@@ -262,6 +263,19 @@ sup.k{font:500 11px var(--f-mono);color:var(--pembe);margin-left:1px}
 .ray.koyu li a.aktif{color:#FF8DB5}
 .ilerleme{position:fixed;left:0;top:0;height:3px;background:var(--pembe);width:0;z-index:95}
 @media (max-width:1180px){.ray{display:none}}
+/* ray: görünmez etiket çizgiyi sıfıra indirmesin (Safari ve Chrome) */
+.ray li a{position:relative}
+.ray li a .n,.ray li a .c{flex:none}
+.ray li a .ad{position:absolute;left:84px}
+@media (min-width:1181px){
+  .ic{padding-left:max(env(safe-area-inset-left),clamp(44px,calc(96px - (100vw - 1200px) / 2),96px))}
+  .ic.genis{padding-left:max(env(safe-area-inset-left),clamp(44px,calc(96px - (100vw - 1400px) / 2),96px))}
+}
+/* telefonda dokunma alanı (görünüm değişmez) */
+@media (max-width:1180px){
+  #ozet .ust a[href^="#"]{position:relative}#ozet .ust a[href^="#"]::after{content:"";position:absolute;inset:-14px -8px}
+  #fikirler .mn i{position:relative}#fikirler .mn i::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+}
 
 /* ---------- kapak ---------- */
 .kapak-b{min-height:100vh;padding:56px 0 96px;display:flex;flex-direction:column}
@@ -278,7 +292,7 @@ sup.k{font:500 11px var(--f-mono);color:var(--pembe);margin-left:1px}
   .ic{padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
   .bas{grid-template-columns:1fr;gap:6px;margin-bottom:40px}
   .bas .no{width:96px;height:72px;line-height:72px;font-size:48px;text-align:left}
-  .iz-2,.iz-3,.iz-4,.iz-75,.iz-57,.iz-84,.gok,.kapak-govde{grid-template-columns:1fr}
+  .iz-2,.iz-3,.iz-4,.iz-75,.iz-57,.iz-84,.gok,.kapak-govde{grid-template-columns:minmax(0,1fr)}
   .gok>div+div{padding-left:0;border-left:0;border-top:1px solid var(--cizgi)}
   .adimlar{grid-auto-flow:row}
   .adimlar>div{padding:0 0 26px 58px}

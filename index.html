@@ -754,7 +754,7 @@
 .e-mobil-ana .cubuk::after{content:"";position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:5px;background:var(--ink)}
 /* cihaz içi kendiliğinden kayma (.kaydir) sırasında çubuk yerinde kalsın: aynı zamanlamayla ters yönde kayar */
 @keyframes e-mobil-ana-sabit{0%,10%{transform:translateY(0)}90%,100%{transform:translateY(calc(var(--kay,0px) * -1))}}
-.sahne:hover .e-mobil-ana .cubuk{animation-play-state:paused}
+@media (hover:hover){.sahne:hover .e-mobil-ana .cubuk{animation-play-state:paused}}
 @media (prefers-reduced-motion:reduce){.e-mobil-ana .cubuk{animation:none}}
 @media print{.e-mobil-ana .cubuk{animation:none}}
 
@@ -2441,7 +2441,7 @@
 #pazar .pz-sahne{perspective:1700px;padding:8px 0 40px;position:relative}
 #pazar .pz-harita{position:relative;width:100%;max-width:640px;aspect-ratio:1/1;margin:0 auto;transform:rotateX(8deg) rotateY(-5deg);transform-origin:50% 60%;transition:transform .7s cubic-bezier(.2,.7,.2,1);
   background:var(--beyaz);border:1px solid var(--cizgi);border-radius:22px;box-shadow:0 50px 80px -46px rgba(0,0,0,.42),0 2px 0 rgba(0,0,0,.03)}
-#pazar .pz-sahne:hover .pz-harita{transform:none}
+@media (hover:hover){#pazar .pz-sahne:hover .pz-harita{transform:none}}
 #pazar .pz-sahne::after{content:"";position:absolute;left:12%;right:12%;bottom:6px;height:40px;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);filter:blur(8px);z-index:-1}
 #pazar .pz-ceyrek{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border-radius:22px;overflow:hidden}
 #pazar .pz-ceyrek>div{position:relative;padding:14px 16px;font:500 11.5px/1.35 var(--f-mono);color:#A29D93}
@@ -3012,7 +3012,7 @@
   #yeni-site .ys-dallar{grid-template-columns:repeat(2,minmax(0,1fr))}
   #yeni-site .ys-dallar::before,#yeni-site .ys-dal::before,#yeni-site .ys-kok::after{display:none}
   #yeni-site .ys-dal-ad{min-height:0}
-  #yeni-site .ys-satir,#yeni-site .ys-satir.ters{grid-template-columns:1fr;gap:28px;margin-top:80px}
+  #yeni-site .ys-satir,#yeni-site .ys-satir.ters{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:80px}
   #yeni-site .ys-satir.ters .ys-cihaz{order:0}
   #yeni-site .ys-teller{grid-template-columns:1fr;gap:80px;margin-top:90px}
   #yeni-site .ys-oz,#yeni-site .ys-kel{grid-template-columns:1fr}
@@ -3031,6 +3031,7 @@
   #yeni-site .kk-foto img,#yeni-site .kk-kir{height:110px}
   #yeni-site .ys-en{flex-direction:column;align-items:flex-start;gap:8px}
 }
+@media (max-width:360px){#yeni-site .dizustu{--z:.18 !important}}
 </style>
 <section class="bolum gece" id="yeni-site" data-baslik="Yeni site">
   <div class="ic genis">
