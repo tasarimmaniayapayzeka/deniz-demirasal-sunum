@@ -541,8 +541,8 @@ body{background:#F6F4F0;color:#111;font:400 16px/1.55 'Albert Sans',system-ui,sa
 .e-app-ders .ds-oyn.dur svg{margin-left:0}
 .e-app-ders .ds-cubuk{touch-action:none}
 .e-app-ders .ds-cubuk::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
-.e-app-canli .cn-yuv.ters{background:#fff;border-color:#fff}
-.e-app-canli .cn-yuv.ters svg{stroke:#111}
+.e-app-canli .cn-yuv{transition:transform .12s}
+.e-app-canli .cn-yuv:active{transform:scale(.92)}
 .e-app-canli .cn-n{transition:background .3s,border-color .3s}
 .e-app-canli .cn-etk span{transition:color .3s}
 .e-app-canli .cn-etk span.su{color:#fff}
@@ -551,6 +551,9 @@ body{background:#F6F4F0;color:#111;font:400 16px/1.55 'Albert Sans',system-ui,sa
 .e-app-hissettin .kayd::after{content:"";position:absolute;left:-10px;right:-10px;top:-8px;bottom:-8px}
 .e-app-hissettin .kayd .dolu,.e-app-hissettin .kayd .nota{transition:width .18s,left .18s}
 .e-app-hissettin .not-alan input,.e-app-kutuphane .kt-ara input,.e-app-asistan .yaz .alan input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 16px/1.2 'Albert Sans',sans-serif;color:var(--ink);padding:0;margin:0;-webkit-appearance:none;appearance:none}
+.e-app-kutuphane .kt-durum svg{transition:transform .2s}
+.e-app-kutuphane .kt-durum.ekli{background:var(--pink-soft);border-color:#F3BED1}
+.e-app-kutuphane .kt-durum.ekli svg{stroke:#9E1449;transform:rotate(45deg)}
 .e-app-kutuphane .kt-bos{margin-top:18px;padding:16px;border-radius:16px;background:var(--mist);font-size:13.5px;line-height:1.45;color:var(--grey)}
 .e-app-program .g.sec em{box-shadow:0 0 0 1.5px var(--ink)}
 .e-app-program .g.bugun.sec em{box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--pink)}
@@ -1295,7 +1298,8 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
     [].forEach.call(document.querySelectorAll('.pn-liste button'),function(b){b.classList.toggle('aktif',b.getAttribute('data-hedef')===ad);});
     document.title=ADLAR[ad]+' · Direct Dynamic prototipi';
     renkler();
-    if(gecmis!==false){ history.pushState({ad:ad},'','#'+ad); yigin.push(ad); }
+    if(gecmis==='degistir'){ history.replaceState({ad:ad},'','#'+ad); yigin[yigin.length-1]=ad; }
+    else if(gecmis!==false){ history.pushState({ad:ad},'','#'+ad); yigin.push(ad); }
     acildi(ad);
   }
   window.addEventListener('popstate',function(e){
@@ -1351,9 +1355,14 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
   },1000); }
   function canliDur(){ if(canli.z){clearInterval(canli.z);canli.z=null;} }
   function yuvarDegis(el){
-    var i=hepsi(S.canli,'.cn-yuv').indexOf(el); el.classList.toggle('ters'); var t=el.classList.contains('ters');
-    if(i===0){ el.setAttribute('aria-label',t?'Mikrofon açık':'Mikrofon kapalı'); tost(t?'Mikrofonun açık':'Mikrofonun kapalı'); }
-    else { el.setAttribute('aria-label',t?'Kamera kapalı':'Kamera açık'); tost(t?'Kameran kapalı':'Kameran açık'); }
+    var i=hepsi(S.canli,'.cn-yuv').indexOf(el), p=el.querySelector('path'), d=p.getAttribute('d'), CIZGI='M4 4l16 16';
+    var acik=d.indexOf(CIZGI)>=0;            // çizgi vardı: şimdi açılıyor
+    p.setAttribute('d',acik?d.replace(CIZGI,''):d+CIZGI);
+    if(i===0){
+      el.setAttribute('aria-label',acik?'Mikrofon açık':'Mikrofon kapalı');
+      var sm=S.canli.querySelector('.cn-kare .sen .cn-mik'); if(sm) sm.style.visibility=acik?'hidden':'';
+      tost(acik?'Mikrofonun açık':'Mikrofonun kapalı');
+    } else { el.setAttribute('aria-label',acik?'Kamera açık':'Kamera kapalı'); tost(acik?'Kameran açık':'Kameran kapalı'); }
   }
   // Hissettin mi?
   var KELIME={'Duruş':['dağınık','gevşek','orta','dik','hizalı'],'Nefes':['kısa','sığ','orta','düzenli','derin'],'Enerji':['düşük','yorgun','orta','dinç','canlı']};
@@ -1371,20 +1380,30 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
       k.addEventListener('pointerup',function(){surukle=false;}); k.addEventListener('pointercancel',function(){surukle=false;});
     });
   }
+  var hisDun=false, hisAsil=null;
+  function hisHazirla(){
+    var p=S.hissettin, d=p.querySelector('.baslik .ders'), n=p.querySelector('.baslik .ne'); if(!d||!n) return;
+    if(!hisAsil) hisAsil=[d.textContent,n.textContent];
+    d.textContent=hisDun?'Bantla omuz ve sırt':hisAsil[0]; n.textContent=hisDun?'Dünkü kayıtlı ders · 1. seviye':hisAsil[1];
+  }
   function kaydet(){
-    tost('Günlüğe kaydedildi. Bu haftanın 3. dersi tamam.');
-    var b=S.bugun.querySelector('.bg-hbas .mono b'); if(b) b.textContent='3';
-    var n=S.bugun.querySelector('.bg-not.bugun'); if(n) n.classList.add('tamam');
+    if(hisDun) tost('Günlüğe kaydedildi.');
+    else {
+      tost('Günlüğe kaydedildi. Bu haftanın 3. dersi tamam.');
+      var b=S.bugun.querySelector('.bg-hbas .mono b'); if(b) b.textContent='3';
+      var n=S.bugun.querySelector('.bg-not.bugun'); if(n) n.classList.add('tamam');
+    }
     setTimeout(function(){kokeDon('bugun');},700);
   }
-  function girdiAc(kap,yer,ph,cb){
+  function girdiAc(kap,yer,ph,cb,tus){
     var var_=kap.querySelector('input'); if(var_){var_.focus();return var_;}
-    var inp=document.createElement('input'); inp.type='text'; inp.placeholder=ph; inp.setAttribute('enterkeyhint','send');
+    var inp=document.createElement('input'); inp.type='text'; inp.placeholder=ph; inp.setAttribute('enterkeyhint',tus||'send');
+    if(tus) inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); inp.blur(); } });
     yer.parentNode.replaceChild(inp,yer); inp.focus();
     if(cb) inp.addEventListener('input',function(){cb(inp.value);});
     return inp;
   }
-  function notAlani(el){ var sp=el.querySelector('span'); if(sp||el.querySelector('input')) girdiAc(el,sp,'Bugün bedeninde ne fark ettin?'); }
+  function notAlani(el){ var sp=el.querySelector('span'); if(sp||el.querySelector('input')) girdiAc(el,sp,'Bugün bedeninde ne fark ettin?',null,'done'); }
   // Dersler
   var kt={seviye:'Tümü',malzeme:[],ara:''};
   function hapSec(el){
@@ -1394,9 +1413,17 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
     ktSuz();
   }
   function kucuk(s){return (s||'').toLocaleLowerCase('tr');}
+  function listeSay(){ return 3+S.kutuphane.querySelectorAll('.kt-durum.ekli').length; }
+  function listeEkle(el){
+    if(el.classList.contains('var')){ tost('Bu dersi izledin.'); return; }
+    el.classList.toggle('ekli'); var ek=el.classList.contains('ekli');
+    el.setAttribute('aria-label',ek?'Listemden çıkar':'Listeme ekle');
+    var b=S.kutuphane.querySelector('.kt-indir b'); if(b) b.textContent=String(listeSay());
+    tost(ek?'Listene eklendi.':'Listenden çıkarıldı.');
+  }
   function ktSuz(){
     var p=S.kutuphane, kac=0;
-    hepsi(p,'.kt-ders').forEach(function(d){
+    hepsi(p,'.kt-devam,.kt-ders').forEach(function(d){
       var t=kucuk(d.textContent), ok=true;
       if(kt.seviye!=='Tümü'){ var hedef=kt.seviye==='2 devam'?'2 devam':kt.seviye+'. seviye'; ok=t.indexOf(hedef)>=0; }
       kt.malzeme.forEach(function(m){ if(t.indexOf(kucuk(m))<0) ok=false; });
@@ -1410,7 +1437,7 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
   function aramaAc(el){
     var yer=null; [].forEach.call(el.childNodes,function(n){if(n.nodeType===3&&n.textContent.trim()) yer=n;});
     if(!yer&&!el.querySelector('input')) return;
-    girdiAc(el,yer,'Ders, hareket ya da malzeme ara',function(v){kt.ara=v.trim();ktSuz();});
+    girdiAc(el,yer,'Ders, hareket ya da malzeme ara',function(v){kt.ara=v.trim();ktSuz();},'search');
   }
   // Ders oynatıcı
   var ders={t:552,son:2700,z:null,b:[[0,360],[360,1800],[1800,2220],[2220,2700]],ikon:null};
@@ -1445,6 +1472,12 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
   function bolumSec(el){ var i=hepsi(S.ders,'.ds-bolum li').indexOf(el); if(i>=0){ders.t=ders.b[i][0];dersCiz();} }
   function hareketSec(el){ hepsi(S.ders,'.ds-hareket li').forEach(function(l){l.classList.toggle('su',l===el);}); }
   function cubukSar(el,e){ var r=el.getBoundingClientRect(); ders.t=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*ders.son); dersCiz(); }
+  function cubukKur(){
+    var c=S.ders.querySelector('.ds-cubuk'), on=false; if(!c) return;
+    c.addEventListener('pointerdown',function(e){on=true;try{c.setPointerCapture(e.pointerId);}catch(_){}cubukSar(c,e);});
+    c.addEventListener('pointermove',function(e){if(on) cubukSar(c,e);});
+    c.addEventListener('pointerup',function(){on=false;}); c.addEventListener('pointercancel',function(){on=false;});
+  }
   // Program
   var GUN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
   function gunSec(el){
@@ -1455,6 +1488,11 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
     if(/\bm d\b/.test(c)) ne='Ders yapıldı'; else if(/\bm s\b/.test(c)) ne='Canlı ders'; else if(/\bm ad\b/.test(c)) ne='Anatomi oturumu yapıldı'; else if(/\bm a\b/.test(c)) ne='Anatomi oturumu · 11:00 · Zoom';
     tost(gun+' '+ay+' '+(GUN[i]||'')+(el.classList.contains('bugun')?' · bugün':'')+' · '+ne);
   }
+  function malzemeAc(el){
+    var ad=el.textContent.trim(); git('kutuphane','sekme');
+    hepsi(S.kutuphane,'.kt-akan .hap').forEach(function(h){ h.classList.toggle('dolu',h.textContent.trim()===ad); });
+    kt.malzeme=[ad]; ktSuz();
+  }
   function hatirlat(el){ el.classList.toggle('acik'); tost(el.classList.contains('acik')?'Hatırlatma kuruldu: oturumdan 30 dk önce.':'Hatırlatma kaldırıldı.'); }
   // Kamplar
   function kampSuz(el){
@@ -1463,26 +1501,34 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
     if(kamp) kamp.style.display=(y==='Workshop')?'none':'';
     if(ws){ ws.style.display=(y==='Kamp')?'none':''; ws.style.top=(y==='Workshop')?'166px':''; }
   }
-  function wsAc(el){ var b=el.querySelector('b'); tost((b?b.textContent.trim()+' workshop\'u: ':'')+'ayrıntı ve ön kayıt sayfası açılır.'); }
+  function wsAc(el){ var b=el.querySelector('b'); tost((b?b.textContent.trim()+' workshopu: ':'')+'ayrıntı ve ön kayıt sayfası (prototipte kapalı).'); }
   // Profil
   function dilSec(el){ hepsi(S.profil,'.dil i').forEach(function(i){i.classList.toggle('on',i===el);}); tost(el.textContent.trim()==='EN'?'Dil: English. Prototipte metinler Türkçe kalır.':'Dil: Türkçe'); }
   // DD Asistan
   var CEVAP={
-    'Daha hafif bir hareket':['Daha hafif bir hareket var mı?','<p>Ağrı varken yeni bir hareket önermem. Ağrı geçince kayıtlı dersteki hazırlık bölümünden başlayabilirsiniz.</p><p>İsterseniz sorunuzu Deniz Hanım\'a iletebilirim.</p>'],
-    'Ağrım sürüyor':['Ağrım sürüyor.','<p>Egzersize ara verin ve bir hekime ya da fizyoterapiste danışın.</p><p>Ben yapay zekâ asistanıyım; tanı koymam, tedavi önermem.</p>']
+    'Daha hafif bir hareket':['Daha hafif bir hareket var mı?','<p>Ağrı varken yeni bir hareket önermem. Ağrı geçince kayıtlı dersteki hazırlık bölümünden başlayabilirsiniz.</p>'],
+    'Ağrım sürüyor':['Ağrım sürüyor.','<p>Bugün egzersize ara verin; ağrı geçmezse bir sağlık uzmanına görünün.</p>']
   };
   function balon(sinif,ic){
     var alan=S.asistan.querySelector('.uyg-ic'), d=document.createElement(sinif==='ben'?'p':'div');
     d.className='b '+sinif; if(sinif==='ben') d.textContent=ic; else d.innerHTML=ic; alan.appendChild(d); return d;
   }
   function yanitla(soru,cevap){
+    var hz=S.asistan.querySelector('.hizli'); if(hz) hz.style.pointerEvents='none';
     balon('ben',soru);
     var y=balon('o yaziyor','<i></i><i></i><i></i>');
-    setTimeout(function(){ y.parentNode&&y.parentNode.removeChild(y); balon('o',cevap+'<small class="ornek">örnek yanıt</small>'); },950);
+    setTimeout(function(){ y.parentNode&&y.parentNode.removeChild(y); balon('o',cevap+'<small class="ornek">örnek yanıt</small>'); if(hz) hz.style.pointerEvents=''; },950);
   }
+  function bolumAc(){ ders.t=380; dersCiz(); hareketSec(hepsi(S.ders,'.ds-hareket li')[1]); git('ders'); }
+  function asistanKart(){
+    var k=S.asistan.querySelector('.grup .ders'); if(!k) return;
+    var s=k.querySelector('strong'), a=k.querySelector('.alt-y');
+    if(s) s.textContent='Mat 1 · Temel akış'; if(a) a.textContent='Roll Up bölümü 06:20\'de başlar';
+  }
+  var yaziliSay=0;
   function hizliCevap(el){
     var y=el.textContent.trim();
-    if(y==='Bölümü aç'){ git('ders'); return; }
+    if(y==='Bölümü aç'){ bolumAc(); return; }
     if(CEVAP[y]){ yanitla(CEVAP[y][0],CEVAP[y][1]); el.parentNode.removeChild(el); }
   }
   function yazAc(el){ var sp=el.querySelector('span'); var inp=(sp||el.querySelector('input'))?girdiAc(el,sp,'Mesaj yazın'):null;
@@ -1490,28 +1536,29 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
   function gonder(){
     var inp=S.asistan.querySelector('.yaz input'); if(!inp||!inp.value.trim()){ yazAc(S.asistan.querySelector('.yaz .alan')); return; }
     var v=inp.value.trim(); inp.value='';
-    yanitla(v,'<p>Bu bir prototip. Gerçek uygulamada DD Asistan sorunuzu Direct Dynamic ders ve kitap içeriğine göre yanıtlar; ağrı ya da sağlık sorununda hekime yönlendirir.</p>');
+    yanitla(v,yaziliSay++?'<p>Prototipte yalnız hazır sorulara yanıt verebiliyorum.</p>':'<p>Bu bir prototip. Gerçek uygulamada DD Asistan sorunuzu Direct Dynamic ders ve kitap içeriğine göre yanıtlar.</p>');
   }
 
   var EYLEM={
-    giris:[['.gr-dugmeler .btn',function(){ git('bugun','ileri'); tost('Örnek hesapla giriş yapıldı: Zeynep, 2. seviye'); }]],
+    giris:[['.gr-dugmeler .btn.beyaz',function(){ git('bugun','ileri'); tost('Üyelik adımları gerçek uygulamada. Örnek hesapla devam: Zeynep, 2. seviye',3200); }],
+           ['.gr-dugmeler .btn.cizgi',function(){ git('bugun','ileri'); tost('Örnek hesapla giriş yapıldı: Zeynep, 2. seviye'); }]],
     bugun:[['.bg-katil .btn',derseKatil],['.bg-kitap',G('ders')],['.bg-profil',G('profil','sekme')],['.bg-hafta',G('program','sekme')]],
-    canli:[['.cn-cik',function(){ canliDur(); git('hissettin'); }],['.cn-yuv',yuvarDegis]],
-    hissettin:[['.uyg-ust .geri',geri],['.uyg-ust .btn',kaydet],['.kayd',function(el,e){ olcekAyarla(el,e.clientX); }],
+    canli:[['.cn-cik',function(){ canliDur(); hisDun=false; git('hissettin',null,'degistir'); }],['.cn-yuv',yuvarDegis]],
+    hissettin:[['.uyg-ust .geri',function(){ kokeDon('bugun'); }],['.uyg-ust .btn',kaydet],['.kayd',function(el,e){ olcekAyarla(el,e.clientX); }],
                ['.anahtar',T('İsteğe bağlı ölçüm 2. aşamada. Açmadan önce açık rıza metni gösterilir.')],['.not-alan',notAlani]],
-    kutuphane:[['.kt-devam',G('ders')],['.kt-ders',G('ders')],['.kt-kay .hap',hapSec],['.kt-ara',aramaAc],
-               ['.kt-indir',T('Listende 3 ders var. Çevrimdışı indirme 2. aşamada.')],['.kt-lbas span',T('Prototipte 4 örnek ders var; tam liste gerçek arşivden gelir.')]],
-    ders:[['.ds-ust span:first-child',geri],['.ds-ust span:last-child',T('Tam ekran: telefonu yan çevirince video büyür.')],['.ds-oyn',oynat],
+    kutuphane:[['.kt-devam',G('ders')],['.kt-ders',G('ders')],['.kt-durum',listeEkle],['.kt-kay .hap',hapSec],['.kt-ara',aramaAc],
+               ['.kt-indir',function(){ tost('Listende '+listeSay()+' ders var. Çevrimdışı indirme 2. aşamada.'); }],['.kt-lbas span',T('Prototipte 4 örnek ders var; tam liste gerçek arşivden gelir.')]],
+    ders:[['.ds-ust span:first-child',geri],['.ds-ust span:last-child',T('Tam ekran oynatma gerçek uygulamada (prototipte kapalı).')],['.ds-oyn',oynat],
           ['.ds-bolum li',bolumSec],['.ds-hareket li',hareketSec],['.ds-cubuk',cubukSar],
-          ['.ds-dug .btn:first-child',T('Çevrimdışı indirme 2. aşamada.')],['.ds-dug .btn:nth-child(2)',T('Not ekranı açılır; notların profilinde saklanır.')]],
-    program:[['.takvim .g',gunSec],['.anatomi .yuvar',hatirlat]],
-    kamp:[['.suzgec .hap',kampSuz],['.kamp .btn',T('Ön kaydın alındı. Ekip seninle iletişime geçecek (örnek).')],['.ws-satir',wsAc],['.ws-ust span',T('Bütün workshoplar listelenir.')]],
+          ['.ds-dug .btn:first-child',T('Çevrimdışı indirme 2. aşamada.')],['.ds-dug .btn:nth-child(2)',T('Not alma ekranı gerçek uygulamada açılır (prototipte kapalı).')]],
+    program:[['.takvim .g',gunSec],['.anatomi .yuvar',hatirlat],['.malzeme .hap',malzemeAc]],
+    kamp:[['.uyg-ust .yuvar',T('Kamp ve workshop yerleri haritada gösterilir (prototipte kapalı).')],['.suzgec .hap',kampSuz],['.kamp .btn',T('Ön kaydın alındı. Ekip seninle iletişime geçecek (örnek).')],['.ws-satir',wsAc],['.ws-ust span',T('Bütün workshoplar listelenir (prototipte kapalı).')]],
     profil:[[satir('Yardım'),G('asistan')],[satir('Bildirimler'),G('bildirim')],[satir('Seviye geçmişi'),G('program','sekme')],
-            [satir('Ödemeler'),T('Ödeme geçmişi ve faturalar burada listelenir.')],[satir('Kitaplarım'),T('Satın aldığın kitaplar burada açılır.')],
-            [satir('Gizlilik ve izinler'),T('KVKK aydınlatma metni ve izin tercihlerin burada.')],['.dil i',dilSec],
+            [satir('Ödemeler'),T('Ödeme geçmişi ve faturalar burada listelenir (prototipte kapalı).')],[satir('Kitaplarım'),T('Satın aldığın kitaplar burada açılır (prototipte kapalı).')],
+            [satir('Gizlilik ve izinler'),T('KVKK aydınlatma metni ve izin tercihlerin burada (prototipte kapalı).')],['.dil i',dilSec],
             ['.uyelik .btn',T('Yenileme ödeme adımına gider (prototipte kapalı).')],['.duzenle',T('Profil düzenleme (prototipte kapalı).')]],
-    bildirim:[['.cam-k.b1',function(){ git('bugun','ileri'); }],['.cam-k.b2',G('hissettin')],['.widget',G('program')]],
-    asistan:[['.uyg-ust .geri',geri],['.grup .ders',G('ders')],['.ilet .btn',T('Sorunuz Deniz Hanım\'ın ekibine iletildi (örnek).')],
+    bildirim:[['.cam-k.b1',function(){ git('bugun','ileri'); }],['.cam-k.b2',function(){ hisDun=true; git('hissettin'); }],['.widget',G('program')]],
+    asistan:[['.uyg-ust .geri',geri],['.grup .ders',bolumAc],['.ilet .btn',T('Sorunuz Deniz Hanım\'ın ekibine iletildi (örnek).')],
              ['.hizli a',hizliCevap],['.yaz .alan',yazAc],['.yaz .gonder',gonder],['.uyg-ust .bilgi',T('DD Asistan yöntem ve hareket sorularını yanıtlar; tanı koymaz, tedavi önermez.')]]
   };
   var ISLEV=new Map();
@@ -1541,10 +1588,11 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
   function acildi(ad){
     if(ad!=='ders') dersDur();
     if(ad==='canli') canliBasla(); else canliDur();
+    if(ad==='hissettin') hisHazirla();
   }
 
   /* ---------- panel ---------- */
-  [].forEach.call(document.querySelectorAll('.pn-liste button'),function(b){ b.addEventListener('click',function(){ git(b.getAttribute('data-hedef')); }); });
+  [].forEach.call(document.querySelectorAll('.pn-liste button'),function(b){ b.addEventListener('click',function(){ hisDun=false; git(b.getAttribute('data-hedef')); }); });
   var kop=document.getElementById('kopyala');
   if(kop) kop.addEventListener('click',function(){
     var u=location.href.split('#')[0];
@@ -1559,13 +1607,13 @@ html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
   saat(); setInterval(saat,20000);
 
   /* ---------- başlangıç ---------- */
-  olcekKur(); dersCiz();
+  olcekKur(); cubukKur(); dersCiz(); asistanKart();
   yerlesim();
   var ilk=(location.hash||'').slice(1); if(!S[ilk]) ilk='giris';
   git(ilk,'yok',false); history.replaceState({ad:ilk},'','#'+ilk); yigin=[ilk];
   try{
     if(!localStorage.getItem('dd-proto-ipucu')){
-      setTimeout(function(){ tost('Dokunarak gezin. Boş bir yere dokunursan tıklanabilir yerler yanar.',4200); ipucu(); },700);
+      setTimeout(function(){ tost('Dokunarak gezinin. Boş bir yere dokunursanız tıklanabilir yerler yanar.',4200); ipucu(); },700);
       localStorage.setItem('dd-proto-ipucu','1');
     }
   }catch(_){}
