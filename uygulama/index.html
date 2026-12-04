@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Direct Dynamic · uygulama prototipi</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="description" content="Direct Dynamic uygulamasının tıklanabilir prototipi. Hazırlayan: TasarımMania.">
+<meta name="theme-color" content="#0F0F11" id="tema">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Direct Dynamic">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Direct Dynamic · uygulama prototipi">
+<meta property="og:description" content="Telefonda dokunarak gezilen uygulama prototipi. Hazırlayan: TasarımMania.">
+<meta property="og:url" content="https://tasarimmaniayapayzeka.github.io/deniz-demirasal-sunum/uygulama/">
+<meta property="og:image" content="https://tasarimmaniayapayzeka.github.io/deniz-demirasal-sunum/paylasim.jpg">
+<meta property="og:locale" content="tr_TR">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="simge-192.png">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Bellefair&family=Red+Hat+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ekran-kit.css">
+<style id="ekran-stilleri">
+/* giris */
+
+.e-app-giris{background:#0F0F11;color:#fff}
+.e-app-giris .gr-foto{position:absolute;top:0;left:0;right:0;height:660px;background:#ECECEC}
+.e-app-giris .gr-foto img{object-position:0% 0%}
+.e-app-giris .gr-perde{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,15,17,0) 0,rgba(15,15,17,0) 320px,rgba(15,15,17,.42) 420px,rgba(15,15,17,.86) 520px,#0F0F11 600px)}
+.e-app-giris .gr-ust{position:absolute;top:74px;left:28px;display:flex;flex-direction:column;gap:9px}
+.e-app-giris .gr-ust .ddlogo{font-size:19px;color:#111}
+.e-app-giris .gr-imza{font:500 11.5px/1 'Red Hat Mono',monospace;letter-spacing:.05em;color:#57534C}
+.e-app-giris .gr-alt{position:absolute;left:28px;right:28px;bottom:40px}
+.e-app-giris .gr-baslik{position:relative}
+.e-app-giris h1{position:relative;font-size:68px;line-height:1.04;color:#fff;letter-spacing:-.01em}
+.e-app-giris .gr-cumle{margin:18px 0 30px;font-size:17px;line-height:1.5;color:rgba(255,255,255,.76);max-width:300px}
+.e-app-giris .gr-dugmeler{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.e-app-giris .gr-dugmeler .btn{width:100%}
+.e-app-giris .gr-dugmeler .btn.cizgi{color:#fff;border-color:rgba(255,255,255,.5)}
+
+/* bugun */
+
+.e-app-bugun .bg-bas{position:absolute;top:64px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-end}
+.e-app-bugun .bg-tarih{display:block;font:500 12px/1 'Red Hat Mono',monospace;letter-spacing:.04em;color:var(--grey);margin-bottom:9px}
+.e-app-bugun h1{font-size:34px;line-height:1.05}
+.e-app-bugun .bg-profil{width:44px;height:44px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font:500 16px/1 'Albert Sans',sans-serif;color:var(--ink);flex:none}
+.e-app-bugun .bg-ic{position:absolute;top:136px;left:22px;right:22px;bottom:86px}
+/* sıradaki canlı ders */
+.e-app-bugun .bg-canli{background:var(--night);color:#fff;border-radius:24px;overflow:hidden}
+.e-app-bugun .bg-canli .ft{height:96px;background:#1a1a1d}
+.e-app-bugun .bg-canli .ft img{object-position:50% 22%}
+.e-app-bugun .bg-canli .ft::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,15,17,0) 35%,#0F0F11 100%)}
+.e-app-bugun .bg-govde{padding:4px 20px 20px}
+.e-app-bugun .bg-satir{display:flex;justify-content:space-between;align-items:center;font:500 12px/1 'Red Hat Mono',monospace;letter-spacing:.03em;color:rgba(255,255,255,.6)}
+.e-app-bugun .bg-satir b{color:#fff;font-weight:500}
+.e-app-bugun .bg-canli h2{font-size:30px;line-height:1.1;color:#fff;margin:12px 0 5px}
+.e-app-bugun .bg-kim{font-size:14px;line-height:1.4;color:rgba(255,255,255,.64);margin:0}
+.e-app-bugun .bg-alt{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.e-app-bugun .bg-sayac b{display:block;font:500 24px/1 'Red Hat Mono',monospace;color:#fff;letter-spacing:-.02em}
+.e-app-bugun .bg-sayac small{display:block;font-size:12px;line-height:1;color:rgba(255,255,255,.58);margin-top:7px}
+.e-app-bugun .bg-alt .btn{height:46px;padding:0 22px}
+.e-app-bugun .bg-katil{display:flex;flex-direction:column;align-items:center;gap:6px}
+.e-app-bugun .bg-katil small{font:500 12px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.72);letter-spacing:.02em}
+/* bu hafta: üç ders porte üstünde üç nota */
+.e-app-bugun .bg-hafta{margin-top:18px}
+.e-app-bugun .bg-hbas{display:flex;justify-content:space-between;align-items:baseline}
+.e-app-bugun h3{font-size:23px;line-height:1.1}
+.e-app-bugun .bg-hbas .mono{font-size:13px;color:var(--grey)}
+.e-app-bugun .bg-hbas .mono b{color:var(--ink);font-weight:600}
+.e-app-bugun .bg-dizek{position:relative;height:41px;margin-top:20px}
+.e-app-bugun .bg-dizek .porte{position:absolute;inset:0;opacity:.2}
+.e-app-bugun .bg-not{position:absolute;width:15px;height:40px;margin-left:-7.5px}
+.e-app-bugun .bg-not::before{content:"";position:absolute;left:0;bottom:0;width:15px;height:11px;border-radius:50%;background:var(--ink);transform:rotate(-22deg);box-sizing:border-box}
+.e-app-bugun .bg-not::after{content:"";position:absolute;right:.5px;bottom:5px;width:1.4px;height:30px;background:var(--ink)}
+.e-app-bugun .bg-not.bugun::before{background:#fff;border:1.8px solid var(--pink)}
+.e-app-bugun .bg-not.bugun::after{background:var(--pink)}
+.e-app-bugun .bg-gunler{position:relative;height:16px;margin-top:10px;font:500 12px/1 'Red Hat Mono',monospace;color:var(--grey)}
+.e-app-bugun .bg-gunler span{position:absolute;top:0;transform:translateX(-50%)}
+.e-app-bugun .bg-gunler span.bugun{color:var(--pink)}
+/* kitaptan */
+.e-app-bugun .bg-kitap{display:flex;gap:14px;align-items:center;margin-top:16px;padding:12px 16px 12px 12px;border-radius:20px;background:var(--mist);text-decoration:none;color:var(--ink)}
+.e-app-bugun .bg-kapak{width:50px;height:66px;border-radius:4px 9px 9px 4px;background:var(--night);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:9px 7px 8px 9px;flex:none;box-shadow:inset 3px 0 0 rgba(255,255,255,.14)}
+.e-app-bugun .bg-kapak svg{width:17px;height:11px}
+.e-app-bugun .bg-kapak span{font:400 14px/1 'Bellefair',serif}
+.e-app-bugun .bg-ky{flex:1;min-width:0}
+.e-app-bugun .bg-ky small{display:block;font:500 11.5px/1 'Red Hat Mono',monospace;color:var(--grey);letter-spacing:.03em}
+.e-app-bugun .bg-ky h4{font-size:20px;line-height:1.1;margin:6px 0 4px}
+.e-app-bugun .bg-ky p{font-size:13px;line-height:1.3;color:var(--grey);margin:0 0 9px}
+.e-app-bugun .bg-kitap .bar{height:4px;background:#DDD8CF}
+.e-app-bugun .bg-ok{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.6;flex:none}
+/* kamp duyurusu */
+.e-app-bugun .bg-kamp{display:flex;align-items:center;gap:12px;margin-top:10px;padding:11px 12px 11px 14px;border:1px solid var(--line);border-radius:16px}
+.e-app-bugun .bg-kamp>svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.6;flex:none}
+.e-app-bugun .bg-kamp div{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;line-height:1.3;color:var(--grey)}
+.e-app-bugun .bg-kamp div b{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.e-app-bugun .bg-kamp .hap{height:28px;padding:0 11px;font-size:12px}
+
+/* canli */
+
+.e-app-canli{background:#0F0F11;color:#fff}
+.e-app-canli .cn-ust{position:absolute;top:60px;left:20px;right:20px;height:36px;display:flex;align-items:center;gap:12px}
+.e-app-canli .cn-canli{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border-radius:999px;background:rgba(200,30,99,.18);color:#FF9BC0;font:600 11.5px/1 'Red Hat Mono',monospace;letter-spacing:.12em}
+.e-app-canli .cn-canli i{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 3px rgba(200,30,99,.3)}
+.e-app-canli .cn-sure{font:500 14px/1 'Red Hat Mono',monospace;color:#fff}
+.e-app-canli .cn-kisi{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 12.5px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.7)}
+.e-app-canli .cn-kisi svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+/* Deniz Hanım'ın görüntüsü */
+.e-app-canli .cn-video{position:absolute;top:104px;left:12px;right:12px;height:356px;border-radius:26px;background:#1a1a1d}
+.e-app-canli .cn-video img{position:absolute;width:640px;max-width:none;height:auto;left:-203px;top:-382px;filter:grayscale(1) contrast(1.08) brightness(.86)}
+.e-app-canli .cn-video::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,15,17,0) 62%,rgba(15,15,17,.78) 100%)}
+.e-app-canli .cn-ad{position:absolute;left:16px;bottom:15px;z-index:2;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:#fff}
+.e-app-canli .cn-ad svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.6}
+.e-app-canli .cn-sev{position:absolute;right:16px;bottom:15px;z-index:2;font:500 12px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.75)}
+/* sunum işareti: bu görünüm 2. aşamadır (ilk sürümde "Derse katıl" Zoom'u açar) */
+.e-app-canli .cn-asama.hap.f2{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;height:30px;padding:0 13px;border-radius:999px;border:1.5px solid #fff;background:rgba(15,15,17,.72);color:#fff;font:600 13px/1 'Red Hat Mono',monospace;letter-spacing:.02em;white-space:nowrap}
+/* katılımcılar: yüzsüz, baş harfli */
+.e-app-canli .cn-kare{position:absolute;top:472px;left:12px;right:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.e-app-canli .cn-kare>div{height:76px;border-radius:16px;background:#1A1A1E;border:1px solid #26262B;position:relative;display:grid;place-items:center}
+.e-app-canli .cn-kare>div.sen{border-color:rgba(255,255,255,.4)}
+.e-app-canli .cn-bas{width:38px;height:38px;border-radius:50%;background:#2B2B31;display:grid;place-items:center;font:500 15px/1 'Albert Sans',sans-serif;color:#E9E4DC}
+.e-app-canli .cn-kare small{position:absolute;left:9px;bottom:7px;font:500 10px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.62)}
+.e-app-canli .cn-kare .cn-mik{position:absolute;right:7px;top:7px;width:14px;height:14px;stroke:rgba(255,255,255,.55);fill:none;stroke-width:1.8}
+.e-app-canli .cn-arti{font:500 15px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.75)}
+/* hareket + nefes sayacı */
+.e-app-canli .cn-hareket{position:absolute;top:578px;left:22px;right:22px}
+.e-app-canli .cn-hbas{display:flex;justify-content:space-between;align-items:flex-end}
+.e-app-canli .cn-hbas small{display:block;font:500 11.5px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.55);letter-spacing:.03em;margin-bottom:9px}
+.e-app-canli .cn-hbas h2{font-size:32px;line-height:1;color:#fff}
+.e-app-canli .cn-say{text-align:right;line-height:1}
+.e-app-canli .cn-say b{display:block;font:400 46px/.85 'Bellefair',serif;color:#fff}
+.e-app-canli .cn-say span{display:block;margin-top:6px;font:500 11.5px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.6)}
+.e-app-canli .cn-porte{position:relative;height:41px;margin-top:20px}
+.e-app-canli .cn-porte .porte{position:absolute;inset:0;opacity:.26}
+.e-app-canli .cn-porte .cn-cizgi{position:absolute;left:50%;top:0;width:1px;height:41px;background:rgba(255,255,255,.4)}
+.e-app-canli .cn-n{position:absolute;width:13px;height:10px;border-radius:50%;transform:translate(-50%,-50%) rotate(-20deg);background:#fff}
+.e-app-canli .cn-n.sira{background:transparent;border:1.5px solid rgba(255,255,255,.45)}
+.e-app-canli .cn-n.simdi{width:17px;height:13px;background:var(--pink);box-shadow:0 0 0 5px rgba(200,30,99,.22)}
+.e-app-canli .cn-etk{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;font:500 12px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.7);text-align:center}
+.e-app-canli .cn-etk b{color:#fff;font-weight:600}
+/* kontroller */
+.e-app-canli .cn-kontrol{position:absolute;left:22px;right:22px;bottom:38px;display:flex;align-items:center;gap:12px}
+.e-app-canli .cn-yuv{width:56px;height:56px;border-radius:50%;background:#1E1E23;border:1px solid #2E2E34;display:grid;place-items:center}
+.e-app-canli .cn-yuv svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.6}
+.e-app-canli .cn-cik{margin-left:auto;height:56px;padding:0 24px 0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.42);color:#fff;font:600 15px/1 'Albert Sans',sans-serif;display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.e-app-canli .cn-cik svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.6}
+
+/* hissettin */
+
+.e-app-hissettin svg.ik{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-app-hissettin .geri{display:inline-flex;align-items:center;gap:4px;font:500 15px/1 'Albert Sans',sans-serif;color:var(--ink);margin-left:-6px}
+.e-app-hissettin .geri svg{width:22px;height:22px}
+.e-app-hissettin .baslik{position:absolute;top:116px;left:22px;right:22px}
+.e-app-hissettin .baslik h1{font:400 40px/1 'Bellefair',serif;letter-spacing:-.012em;color:var(--ink);margin-bottom:10px}
+.e-app-hissettin .baslik .ders{font:600 16px/1.3 'Albert Sans',sans-serif;color:var(--ink);margin:0 0 4px}
+.e-app-hissettin .baslik .ne{font:500 12px/1.3 'Red Hat Mono',monospace;color:var(--grey);margin:0}
+/* üç ölçek: tek çizgi üstünde nota başlı kaydırıcı */
+.e-app-hissettin .olcekler{position:absolute;top:218px;left:22px;right:22px;border-top:1px solid var(--line)}
+.e-app-hissettin .olcek{padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.e-app-hissettin .olcek-ust{display:flex;justify-content:space-between;align-items:baseline}
+.e-app-hissettin .olcek h3{font:400 22px/1 'Bellefair',serif;color:var(--ink)}
+.e-app-hissettin .olcek .deger{font:500 12.5px/1 'Red Hat Mono',monospace;color:var(--ink)}
+.e-app-hissettin .kayd{position:relative;height:28px;margin:0 9px}
+.e-app-hissettin .kayd::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:#CFCAC1}
+.e-app-hissettin .kayd .dolu{position:absolute;left:0;top:13.2px;height:1.6px;background:var(--ink)}
+.e-app-hissettin .kayd i{position:absolute;top:9.5px;width:1px;height:10px;background:#B9B4AB;margin-left:-.5px}
+.e-app-hissettin .kayd .nota{position:absolute;top:7.5px;width:19px;height:13px;margin-left:-9.5px;border-radius:50%;background:var(--ink);transform:rotate(-22deg);box-shadow:0 0 0 4px #fff}
+.e-app-hissettin .satir{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;align-items:center;gap:6px;margin-top:4px}
+.e-app-hissettin .satir>span{font-size:11.5px;line-height:1;color:var(--grey)}
+.e-app-hissettin .satir>span:last-child{text-align:right}
+/* not alanı */
+.e-app-hissettin .not-alan{position:absolute;top:468px;left:22px;right:22px;height:54px;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 16px;font-size:14.5px;color:var(--grey)}
+/* isteğe bağlı ölçüm */
+.e-app-hissettin .riza{position:absolute;top:540px;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.e-app-hissettin .riza b{display:block;font:600 15px/1.3 'Albert Sans',sans-serif;color:var(--ink)}
+.e-app-hissettin .riza div span{display:block;font-size:12.5px;line-height:1.4;color:var(--grey);margin-top:2px}
+/* sunum işareti: ölçü alanı 2. aşamada */
+.e-app-hissettin .riza .rz-asama.hap.f2{display:inline-flex;align-items:center;height:21px;margin:0 0 0 8px;padding:0 8px;border-radius:999px;border:1.2px solid var(--ink);background:transparent;color:var(--ink);font:600 11.5px/1 'Red Hat Mono',monospace;vertical-align:2px;white-space:nowrap}
+.e-app-hissettin .anahtar{position:relative;flex:none;width:51px;height:31px;border-radius:31px;background:#E4E0D8}
+.e-app-hissettin .anahtar::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(17,17,17,.18)}
+/* geçmiş dersler: porte üstünde üç çizgi */
+.e-app-hissettin .gecmis{position:absolute;top:604px;left:22px;right:22px;background:var(--mist);border-radius:20px;padding:12px 14px 4px}
+.e-app-hissettin .gecmis-ust{display:flex;justify-content:space-between;align-items:center}
+.e-app-hissettin .gecmis-ust b{font:600 13px/1 'Albert Sans',sans-serif;color:var(--ink)}
+.e-app-hissettin .lej{display:flex;gap:11px;font-size:11px;color:var(--grey)}
+.e-app-hissettin .lej span{display:inline-flex;align-items:center;gap:5px}
+.e-app-hissettin .lej svg{width:16px;height:4px}
+.e-app-hissettin .grafik{display:block;width:100%;height:auto;margin-top:4px}
+.e-app-hissettin .grafik text{font:500 9.5px 'Red Hat Mono',monospace;fill:#77736B}
+
+/* kutuphane */
+
+.e-app-kutuphane .kt-bas{position:absolute;top:66px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-end}
+.e-app-kutuphane h1{font-size:42px;line-height:1}
+.e-app-kutuphane .kt-indir{display:inline-flex;align-items:center;gap:7px;padding-bottom:5px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.e-app-kutuphane .kt-indir svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.e-app-kutuphane .kt-indir b{font:500 11.5px/1 'Red Hat Mono',monospace;background:var(--mist);border-radius:999px;padding:4px 7px}
+.e-app-kutuphane .kt-ic{position:absolute;top:124px;left:22px;right:0;bottom:86px}
+.e-app-kutuphane .kt-ara{margin-right:22px;height:48px;border-radius:14px;background:var(--mist);display:flex;align-items:center;gap:10px;padding:0 16px;color:#69655D;font-size:15px}
+.e-app-kutuphane .kt-ara svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.6;flex:none}
+.e-app-kutuphane .kt-sira{display:flex;align-items:center;gap:8px;margin-top:14px;white-space:nowrap}
+.e-app-kutuphane .kt-et{width:64px;flex:none;font:500 11.5px/1 'Red Hat Mono',monospace;color:var(--grey);letter-spacing:.02em}
+.e-app-kutuphane .kt-kay{display:flex;gap:8px;overflow:hidden;flex:1;min-width:0}
+.e-app-kutuphane .kt-kay.kt-akan{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}
+.e-app-kutuphane .kt-kay .hap{flex:none;height:32px;padding:0 13px}
+.e-app-kutuphane .kt-liste{margin:24px 22px 0 0}
+.e-app-kutuphane .kt-lbas{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.e-app-kutuphane h3{font-size:23px;line-height:1.1}
+.e-app-kutuphane .kt-lbas span{font:500 12px/1 'Red Hat Mono',monospace;color:var(--grey)}
+/* kaldığın yerden */
+.e-app-kutuphane .kt-devam{display:flex;gap:14px;align-items:center;padding:12px 16px 12px 12px;border-radius:22px;background:var(--night);color:#fff}
+.e-app-kutuphane .kt-devam .ft{width:84px;height:84px;border-radius:15px;flex:none}
+.e-app-kutuphane .kt-devam .ft img{object-position:60% 40%}
+.e-app-kutuphane .kt-oyn{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,15,17,.22)}
+.e-app-kutuphane .kt-oyn i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.e-app-kutuphane .kt-oyn svg{width:14px;height:14px;fill:var(--ink);margin-left:2px}
+.e-app-kutuphane .kt-dy{flex:1;min-width:0}
+.e-app-kutuphane .kt-dy small{display:block;font:500 11.5px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.6);letter-spacing:.03em}
+.e-app-kutuphane .kt-dy h4{font-size:20px;line-height:1.1;color:#fff;margin:7px 0 4px}
+.e-app-kutuphane .kt-dy p{font-size:13px;line-height:1.3;color:rgba(255,255,255,.62);margin:0 0 10px}
+.e-app-kutuphane .kt-devam .bar{height:4px;background:rgba(255,255,255,.16)}
+/* ders satırları */
+.e-app-kutuphane .kt-ders{display:flex;gap:14px;align-items:center;margin-top:16px}
+.e-app-kutuphane .kt-ders .ft{width:70px;height:70px;border-radius:14px;flex:none}
+.e-app-kutuphane .kt-dd{flex:1;min-width:0}
+.e-app-kutuphane .kt-dd b{display:block;font-size:15.5px;font-weight:600;line-height:1.25}
+.e-app-kutuphane .kt-dd span{display:block;margin-top:5px;font:500 12px/1.2 'Red Hat Mono',monospace;color:var(--grey)}
+.e-app-kutuphane .kt-durum{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.e-app-kutuphane .kt-durum svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.e-app-kutuphane .kt-durum.var{background:var(--ink);border-color:var(--ink)}
+.e-app-kutuphane .kt-durum.var svg{stroke:#fff}
+
+/* ders */
+
+.e-app-ders .ds-video{position:absolute;top:0;left:0;right:0;height:272px;background:#1a1a1d}
+.e-app-ders .ds-video img{object-position:50% 53%}
+.e-app-ders .ds-perde{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,15,17,.55) 0,rgba(15,15,17,0) 30%,rgba(15,15,17,0) 58%,rgba(15,15,17,.72) 100%)}
+.e-app-ders .ds-ust{position:absolute;top:58px;left:16px;right:16px;display:flex;justify-content:space-between}
+.e-app-ders .ds-ust span{width:38px;height:38px;border-radius:50%;background:rgba(15,15,17,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center}
+.e-app-ders .ds-ust svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.6}
+.e-app-ders .ds-oyn{position:absolute;left:50%;top:146px;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.e-app-ders .ds-oyn svg{width:22px;height:22px;fill:var(--ink);margin-left:3px}
+.e-app-ders .ds-ilerle{position:absolute;left:18px;right:18px;top:236px}
+.e-app-ders .ds-zaman{display:flex;justify-content:space-between;font:500 11.5px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.85);margin-bottom:9px}
+.e-app-ders .ds-cubuk{position:relative;display:flex;gap:3px;height:4px}
+.e-app-ders .ds-cubuk i{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.e-app-ders .ds-cubuk i b{position:absolute;left:0;top:0;bottom:0;background:#fff}
+.e-app-ders .ds-cubuk i.su b{background:var(--pink)}
+.e-app-ders .ds-tut{position:absolute;top:-4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+/* gövde */
+.e-app-ders .ds-ic{position:absolute;top:290px;left:22px;right:22px;bottom:86px}
+.e-app-ders .ds-ic small{display:block;font:500 12px/1 'Red Hat Mono',monospace;color:var(--grey);letter-spacing:.02em}
+.e-app-ders h1{font-size:30px;line-height:1.08;margin:9px 0 14px}
+.e-app-ders .ds-dug{display:flex;gap:10px}
+.e-app-ders .ds-dug .btn{gap:8px;padding:0 16px 0 14px}
+.e-app-ders .ds-dug .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+/* sunum işareti: çevrimdışı indirme 2. aşamada */
+.e-app-ders .ds-dug .ds-asama.hap.f2{display:inline-flex;align-items:center;height:22px;margin-left:2px;padding:0 8px;border-radius:999px;border:1.2px solid var(--ink);background:transparent;color:var(--ink);font:600 11.5px/1 'Red Hat Mono',monospace;white-space:nowrap}
+.e-app-ders h3{font-size:21px;line-height:1.1}
+.e-app-ders .ds-bas{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+.e-app-ders .ds-bas span{font:500 12px/1 'Red Hat Mono',monospace;color:var(--grey)}
+.e-app-ders .ds-bolum{margin-top:8px}
+.e-app-ders .ds-bolum li{display:flex;align-items:center;gap:12px;height:34px;font-size:14.5px}
+.e-app-ders .ds-bolum li em{font-style:normal;font:500 12px/1 'Red Hat Mono',monospace;color:var(--grey);width:40px;flex:none}
+.e-app-ders .ds-bolum li span{flex:1}
+.e-app-ders .ds-bolum li u{text-decoration:none;font:500 12px/1 'Red Hat Mono',monospace;color:var(--grey)}
+.e-app-ders .ds-bolum li.su{color:var(--pink);font-weight:600}
+.e-app-ders .ds-bolum li.su em,.e-app-ders .ds-bolum li.su u{color:var(--pink)}
+.e-app-ders .ds-hareket{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.e-app-ders .ds-hareket li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--mist);font-size:13.5px;font-weight:500;line-height:1.2}
+.e-app-ders .ds-hareket li em{font-style:normal;font:500 11.5px/1 'Red Hat Mono',monospace;color:var(--grey);flex:none}
+.e-app-ders .ds-hareket li.su{background:var(--ink);color:#fff}
+.e-app-ders .ds-hareket li.su em{color:rgba(255,255,255,.6)}
+
+/* program */
+
+.e-app-program svg.ik{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-app-program .uyg-ust h1{font:400 36px/1 'Bellefair',serif;letter-spacing:-.01em;color:var(--ink)}
+.e-app-program .uyg-ust .donem{font:500 12px/1 'Red Hat Mono',monospace;color:var(--grey)}
+/* seviye ilerlemesi */
+.e-app-program .sev{position:absolute;top:122px;left:22px;right:22px}
+.e-app-program .sev-ust{display:flex;justify-content:space-between;align-items:baseline}
+.e-app-program .sev h2{font:400 27px/1 'Bellefair',serif;color:var(--ink)}
+.e-app-program .sev .kac{font:500 12.5px/1 'Red Hat Mono',monospace;color:var(--ink)}
+.e-app-program .dilim{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 11px}
+.e-app-program .dilim i{display:block;height:6px;border-radius:6px;background:var(--line)}
+.e-app-program .dilim i.tam{background:var(--ink)}
+.e-app-program .dilim i.yari{background:linear-gradient(to right,var(--ink) 0 52%,var(--line) 52%)}
+.e-app-program .sev p{font-size:13px;line-height:1.4;color:var(--grey);margin:0}
+/* 4 haftalık takvim */
+.e-app-program .takvim{position:absolute;top:222px;left:22px;right:22px;background:var(--mist);border-radius:22px;padding:14px 12px 13px}
+.e-app-program .gunler,.e-app-program .hafta{display:grid;grid-template-columns:58px repeat(7,minmax(0,1fr));align-items:center}
+.e-app-program .gunler{padding-bottom:4px}
+.e-app-program .gunler span{font:500 10.5px/1 'Red Hat Mono',monospace;color:var(--grey);text-align:center}
+.e-app-program .hafta{height:52px;border-radius:15px;margin-top:3px}
+.e-app-program .hafta.bu{background:#fff;box-shadow:0 1px 0 var(--line),0 6px 18px -12px rgba(17,17,17,.25)}
+.e-app-program .hafta>b{font:500 10.5px/1 'Red Hat Mono',monospace;color:var(--grey);padding-left:7px;font-weight:500}
+.e-app-program .hafta.bu>b{color:var(--ink)}
+.e-app-program .g{display:flex;flex-direction:column;align-items:center;gap:5px}
+.e-app-program .g em{display:block;font:500 12.5px/24px 'Red Hat Mono',monospace;font-style:normal;color:var(--ink);width:27px;height:24px;text-align:center;border-radius:12px}
+.e-app-program .g.gecti em{color:#A29E96}
+.e-app-program .g.bugun em{background:var(--pink);color:#fff}
+.e-app-program .m{display:block;width:7px;height:7px;border-radius:50%;flex:none}
+.e-app-program .m.d{background:var(--ink)}
+.e-app-program .m.s{border:1.4px solid var(--ink)}
+.e-app-program .m.a{border:1.4px solid var(--ink);border-radius:1.5px;transform:rotate(45deg);width:7px;height:7px}
+.e-app-program .m.ad{background:var(--ink);border-radius:1.5px;transform:rotate(45deg)}
+.e-app-program .m.y{visibility:hidden}
+.e-app-program .lejant{display:flex;gap:16px;justify-content:center;margin-top:12px;padding-top:11px;border-top:1px solid #E1DDD5;font-size:12px;color:var(--grey)}
+.e-app-program .lejant span{display:inline-flex;align-items:center;gap:7px}
+/* sıradaki anatomi oturumu */
+.e-app-program .anatomi{position:absolute;top:548px;left:22px;right:22px;display:grid;grid-template-columns:62px 1fr 40px;gap:14px;align-items:center;padding:14px 16px 14px 12px;border-radius:22px}
+.e-app-program .anatomi .tarih{text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.e-app-program .anatomi .tarih span{display:block;font:500 10.5px/1 'Red Hat Mono',monospace;color:var(--grey)}
+.e-app-program .anatomi .tarih b{display:block;font:400 36px/1.05 'Bellefair',serif;color:var(--ink);margin:3px 0 1px;font-weight:400}
+.e-app-program .anatomi h3{font:400 21px/1.1 'Bellefair',serif;color:var(--ink);margin-bottom:5px}
+.e-app-program .anatomi p{margin:0;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.e-app-program .anatomi p.mono{font-size:11.5px;color:var(--grey);margin-top:4px}
+.e-app-program .yuvar{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+/* bu haftanın malzemesi */
+.e-app-program .malzeme{position:absolute;top:668px;left:22px;right:22px}
+.e-app-program .malzeme p{margin:0 0 9px;font-size:13px;color:var(--grey)}
+.e-app-program .malzeme .haplar{display:flex;gap:8px;flex-wrap:wrap}
+
+/* kamp */
+
+.e-app-kamp svg.ik{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-app-kamp .uyg-ust h1{font:400 36px/1 'Bellefair',serif;letter-spacing:-.01em;color:var(--ink)}
+.e-app-kamp .yuvar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);background:#fff}
+.e-app-kamp .suzgec{position:absolute;top:118px;left:22px;right:22px;display:flex;gap:8px}
+.e-app-kamp .suzgec .hap{height:32px;padding:0 14px;font-size:12.5px}
+/* büyük kamp kartı */
+.e-app-kamp .kamp{position:absolute;top:166px;left:22px;right:22px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 18px 36px -28px rgba(17,17,17,.35)}
+.e-app-kamp .kamp .ft{height:230px}
+.e-app-kamp .kamp .ft img{object-position:50% 0%}
+.e-app-kamp .kamp .ft::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,15,17,0) 38%,rgba(15,15,17,.72) 100%)}
+.e-app-kamp .kamp .ft-yazi{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;color:#fff}
+.e-app-kamp .kamp .ft-yazi h2{font:400 36px/1 'Bellefair',serif;color:#fff;margin-bottom:6px}
+.e-app-kamp .kamp .ft-yazi p{margin:0;font-size:13.5px;color:rgba(255,255,255,.88)}
+.e-app-kamp .kamp-govde{padding:15px 18px 18px}
+.e-app-kamp .kamp-satir{display:flex;justify-content:space-between;align-items:center}
+.e-app-kamp .kamp-satir .tarih{font:500 13px/1 'Red Hat Mono',monospace;color:var(--ink)}
+.e-app-kamp .kamp-satir .kalan{font:600 13px/1 'Albert Sans',sans-serif;color:var(--pink)}
+.e-app-kamp .yer-bilgi{display:flex;align-items:center;gap:7px;margin:10px 0 15px;font-size:13px;color:var(--grey)}
+.e-app-kamp .yer-bilgi svg{width:17px;height:17px}
+.e-app-kamp .kamp .btn{width:100%;height:50px}
+/* workshoplar */
+.e-app-kamp .ws{position:absolute;top:556px;left:22px;right:22px}
+.e-app-kamp .ws-ust{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.e-app-kamp .ws-ust h3{font:400 23px/1 'Bellefair',serif;color:var(--ink)}
+.e-app-kamp .ws-ust span{font-size:13px;color:var(--grey)}
+.e-app-kamp .ws-satir{display:grid;grid-template-columns:58px 1fr 22px;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.e-app-kamp .ws-satir:first-of-type{border-top:0}
+.e-app-kamp .ws-satir .ft{width:58px;height:58px;border-radius:16px}
+.e-app-kamp .ws-satir b{display:block;font:600 15.5px/1.25 'Albert Sans',sans-serif;color:var(--ink)}
+.e-app-kamp .ws-satir span{display:block;font:500 11.5px/1.4 'Red Hat Mono',monospace;color:var(--grey);margin-top:3px}
+.e-app-kamp .ws-satir svg{color:var(--grey)}
+
+/* profil */
+
+.e-app-profil svg.ik{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-app-profil .uyg-ust h1{font:400 36px/1 'Bellefair',serif;letter-spacing:-.01em;color:var(--ink)}
+.e-app-profil .uyg-ust .duzenle{font:500 14px/1 'Albert Sans',sans-serif;color:var(--grey)}
+/* profil başı */
+.e-app-profil .kim{position:absolute;top:122px;left:22px;right:22px;display:flex;align-items:center;gap:15px}
+.e-app-profil .harf{width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:400 30px/1 'Bellefair',serif;flex:none}
+.e-app-profil .kim h2{font:400 25px/1.05 'Bellefair',serif;color:var(--ink);margin-bottom:5px}
+.e-app-profil .kim p{margin:0;font:500 11.5px/1.3 'Red Hat Mono',monospace;color:var(--grey)}
+/* üyelik kartı */
+.e-app-profil .uyelik{position:absolute;top:204px;left:22px;right:22px;background:var(--night);color:#fff;border-radius:24px;padding:18px 18px 16px;overflow:hidden}
+.e-app-profil .uyelik .porte{position:absolute;right:0;top:58px;width:170px;opacity:.13}
+.e-app-profil .uyelik .ust{display:flex;justify-content:space-between;align-items:center;position:relative}
+.e-app-profil .uyelik .ddlogo{color:#fff;font-size:15px;gap:7px}
+.e-app-profil .uyelik .ddlogo svg{width:24px;height:16px}
+.e-app-profil .uyelik .aktif{font:500 11px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.72)}
+.e-app-profil .uyelik h3{font:400 34px/1 'Bellefair',serif;color:#fff;margin:20px 0 16px;position:relative}
+.e-app-profil .uyelik .alt{display:flex;justify-content:space-between;align-items:flex-end;position:relative}
+.e-app-profil .uyelik .alt div span{display:block;font-size:12px;color:rgba(255,255,255,.66);margin-bottom:4px}
+.e-app-profil .uyelik .alt b{display:block;font:500 14px/1 'Red Hat Mono',monospace;color:#fff;font-weight:500}
+.e-app-profil .uyelik .btn{height:40px;padding:0 20px;font-size:14px}
+/* liste grupları */
+.e-app-profil .grup{position:absolute;left:22px;right:22px;background:var(--mist);border-radius:20px;padding:0 16px}
+.e-app-profil .grup.g1{top:388px}
+.e-app-profil .grup.g2{top:546px}
+.e-app-profil .sat{display:grid;grid-template-columns:22px 1fr auto 14px;gap:12px;align-items:center;height:47px;border-top:1px solid #E1DDD5}
+.e-app-profil .sat:first-child{border-top:0}
+.e-app-profil .sat>b{font:500 15px/1 'Albert Sans',sans-serif;color:var(--ink);font-weight:500}
+.e-app-profil .sat .deg{font-size:13px;color:var(--grey);white-space:nowrap}
+.e-app-profil .sat .ok-k{width:14px;height:14px;color:#A29E96;stroke-width:1.8}
+.e-app-profil .dil{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#fff;padding:2px}
+.e-app-profil .dil i{font:500 11px/1 'Red Hat Mono',monospace;font-style:normal;padding:5px 9px;border-radius:999px;color:var(--grey)}
+.e-app-profil .dil i.on{background:var(--ink);color:#fff}
+.e-app-profil .sat .hap{height:24px;padding:0 9px;font-size:11px}
+
+/* bildirim */
+
+.e-app-bildirim{background:var(--night)}
+.e-app-bildirim svg.ik{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-app-bildirim .duvar{position:absolute;inset:0;z-index:0}
+.e-app-bildirim .duvar img{width:100%;height:100%;object-fit:cover;object-position:52% 50%;filter:saturate(.55) brightness(.82)}
+.e-app-bildirim .duvar::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,15,17,.66) 0%,rgba(15,15,17,.42) 30%,rgba(15,15,17,.22) 46%,rgba(15,15,17,.34) 60%,rgba(15,15,17,.8) 100%)}
+.e-app-bildirim .kilit{position:absolute;top:62px;left:50%;margin-left:-9px;width:18px;height:18px;color:#fff;z-index:2}
+.e-app-bildirim .kilit svg{width:18px;height:18px}
+.e-app-bildirim .saat{position:absolute;top:92px;left:0;right:0;text-align:center;color:#fff;z-index:2}
+.e-app-bildirim .saat p{margin:0;font:500 18px/1.2 'Albert Sans',sans-serif;color:rgba(255,255,255,.92);letter-spacing:.01em}
+.e-app-bildirim .saat b{display:block;font:400 112px/1 'Bellefair',serif;color:#fff;letter-spacing:-.02em;margin-top:4px;font-weight:400}
+/* cam bildirim kartları */
+.e-app-bildirim .cam-k{position:absolute;left:14px;right:14px;z-index:2;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:13px 15px 14px 13px;border-radius:24px;color:#fff;
+  background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 34px -18px rgba(0,0,0,.6)}
+.e-app-bildirim .cam-k.b1{top:430px}
+.e-app-bildirim .cam-k.b2{top:536px}
+.e-app-bildirim .bd-simge{width:38px;height:38px;border-radius:10px;background:#111;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.e-app-bildirim .bd-simge svg{width:21px;height:17px}
+.e-app-bildirim .cam-k .ust{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.e-app-bildirim .cam-k .ust b{font:500 12.5px/1.2 'Albert Sans',sans-serif;color:rgba(255,255,255,.78);letter-spacing:.01em}
+.e-app-bildirim .cam-k .t{margin:4px 0 0;font:600 15px/1.3 'Albert Sans',sans-serif;color:#fff}
+.e-app-bildirim .cam-k .ust span{font-size:12.5px;color:rgba(255,255,255,.72);white-space:nowrap}
+.e-app-bildirim .cam-k p{margin:1px 0 0;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.94)}
+/* haftalık ilerleme widget'ı */
+.e-app-bildirim .widget{position:absolute;left:14px;right:14px;top:654px;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 18px 14px 16px;border-radius:24px;color:#fff;
+  background:rgba(15,15,17,.34);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
+.e-app-bildirim .widget .sol{display:flex;align-items:center;gap:12px}
+.e-app-bildirim .widget .sol svg{width:24px;height:16px;flex:none}
+.e-app-bildirim .widget .sol span{display:block;font-size:12.5px;color:rgba(255,255,255,.75)}
+.e-app-bildirim .widget .sol b{display:block;font:400 34px/1 'Bellefair',serif;color:#fff;font-weight:400;margin-top:2px}
+.e-app-bildirim .gunler{display:flex;gap:14px}
+.e-app-bildirim .gun{display:flex;flex-direction:column;align-items:center;gap:6px}
+.e-app-bildirim .gun i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85)}
+.e-app-bildirim .gun i.tam{background:#fff;border-color:#fff}
+.e-app-bildirim .gun i.tam svg{width:14px;height:14px;stroke:#111;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.e-app-bildirim .gun i.bugun::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.e-app-bildirim .gun span{font:500 10.5px/1 'Red Hat Mono',monospace;color:rgba(255,255,255,.8)}
+/* fener ve kamera */
+.e-app-bildirim .kose{position:absolute;bottom:40px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;z-index:2;
+  background:rgba(15,15,17,.38);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.e-app-bildirim .kose.sol{left:44px}
+.e-app-bildirim .kose.sag{right:44px}
+.e-app-bildirim .kose svg{width:22px;height:22px}
+
+/* asistan */
+
+.e-app-asistan .uyg-ust{padding:0 16px;gap:12px;justify-content:flex-start;border-bottom:1px solid var(--line);background:#fff}
+.e-app-asistan .geri{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink)}
+.e-app-asistan .geri svg,.e-app-asistan .bilgi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-app-asistan .av{width:36px;height:36px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.e-app-asistan .av svg{width:18px;height:12px}
+.e-app-asistan .kimlik{flex:1;min-width:0;margin-left:-2px}
+.e-app-asistan .kimlik strong{display:block;font:400 22px/1.05 'Bellefair',serif;color:var(--ink)}
+.e-app-asistan .kimlik span{display:block;font-size:12px;line-height:1.3;color:var(--grey);margin-top:2px}
+.e-app-asistan .bilgi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.e-app-asistan .uyg-ic{top:110px;bottom:142px;padding:0 16px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 20px);mask-image:linear-gradient(to bottom,transparent 0,#000 20px)}
+.e-app-asistan .sistem{align-self:center;max-width:300px;text-align:center;text-wrap:balance;font-size:12px;line-height:1.45;color:var(--grey);margin:0 0 6px}
+.e-app-asistan .gun{align-self:center;font:500 11px/1 'Red Hat Mono',monospace;color:var(--grey);padding:6px 10px;border-radius:999px;background:var(--mist);margin-bottom:2px}
+.e-app-asistan .b{max-width:84%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.42;margin:0;text-wrap:pretty}
+.e-app-asistan .b.ben{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.e-app-asistan .b.o{align-self:flex-start;background:var(--mist);color:var(--ink);border-bottom-left-radius:6px}
+.e-app-asistan .b.o p{margin:0 0 8px}
+.e-app-asistan .b.o p:last-child{margin:0}
+.e-app-asistan .uyari{display:flex;gap:9px;align-items:flex-start;background:#fff;border-radius:12px;padding:9px 10px;font-size:13px;line-height:1.4;color:#2b2a27;border-left:2px solid var(--ink)}
+.e-app-asistan .uyari svg{width:16px;height:16px;flex:none;margin-top:1px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-app-asistan .grup{align-self:flex-start;width:90%;background:var(--mist);border-radius:18px;border-bottom-left-radius:6px;padding:11px 11px 12px}
+.e-app-asistan .grup>p{font-size:14.5px;line-height:1.42;margin:0 2px 9px}
+.e-app-asistan .ders{display:flex;gap:11px;align-items:stretch;background:#fff;border-radius:14px;padding:8px;border:1px solid var(--line)}
+.e-app-asistan .ders .ft{width:76px;height:76px;border-radius:10px;flex:none}
+.e-app-asistan .ders .ft img{object-position:50% 16%}
+.e-app-asistan .ders .oynat{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.e-app-asistan .ders .oynat svg{width:12px;height:12px;margin-left:2px;fill:var(--ink)}
+.e-app-asistan .ders .bilgiler{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.e-app-asistan .ders .ust-y{font:500 11px/1.2 'Red Hat Mono',monospace;color:var(--grey)}
+.e-app-asistan .ders strong{display:block;font:400 18.5px/1.12 'Bellefair',serif;color:var(--ink);margin:5px 0 6px}
+.e-app-asistan .ders .alt-y{font-size:12px;line-height:1.3;color:#4a4740}
+.e-app-asistan .ilet{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:0 2px}
+.e-app-asistan .ilet span{font-size:12.5px;line-height:1.35;color:#4a4740}
+.e-app-asistan .ilet .btn{height:38px;padding:0 15px;font-size:13.5px;gap:7px;flex:none}
+.e-app-asistan .ilet .btn svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.e-app-asistan .hizli{position:absolute;left:0;right:0;bottom:96px;display:flex;gap:8px;padding:0 16px;overflow:hidden;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+.e-app-asistan .hizli a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;border:1px solid #D6D1C7;font:500 13.5px/1 'Albert Sans',sans-serif;color:var(--ink);background:#fff;flex:none}
+.e-app-asistan .yaz{position:absolute;left:12px;right:12px;bottom:34px;height:50px;display:flex;align-items:center;gap:8px}
+.e-app-asistan .yaz .alan{flex:1;height:50px;border-radius:999px;background:var(--mist);display:flex;align-items:center;gap:10px;padding:0 8px 0 16px;font-size:15px;color:#6E6A62}
+.e-app-asistan .yaz .alan span{flex:1}
+.e-app-asistan .yaz .alan svg{width:21px;height:21px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-app-asistan .yaz .gonder{width:50px;height:50px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.e-app-asistan .yaz .gonder svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+</style>
+<style id="kabuk">
+/* ============ kabuk: masaüstünde telefon çerçevesi, telefonda tam ekran ============ */
+html,body{margin:0;height:100%}
+body{background:#F6F4F0;color:#111;font:400 16px/1.55 'Albert Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+*{-webkit-tap-highlight-color:transparent}
+#guvenli{position:fixed;top:0;left:0;width:0;height:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
+.uyg-kap{position:relative;width:390px;overflow:hidden;background:#fff}
+.sayfa{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;visibility:hidden;background:#fff;scrollbar-width:none}
+.sayfa::-webkit-scrollbar{display:none}
+.sayfa.aktif{visibility:visible;z-index:2}
+.sayfa.cikan{visibility:visible;z-index:1}
+.sayfa>.dd.tel-e{margin-top:calc(var(--kirp,0px) * -1)}
+.sayfa.esnek>.dd.tel-e{height:calc(var(--H,844px) + var(--kirp,0px))}
+.sayfa .sekme,.sayfa .ev-cizgi{display:none!important}
+/* giriş ekranı kısa ekranda: fotoğraf aynı boyda kalır (sağ kenarı görünmesin), perde alttan ölçülür (844'te aynısı) */
+.sayfa.esnek .e-app-giris .gr-perde{background:linear-gradient(to bottom,rgba(15,15,17,0) 0,rgba(15,15,17,0) calc(100% - 524px),rgba(15,15,17,.42) calc(100% - 424px),rgba(15,15,17,.86) calc(100% - 324px),#0F0F11 calc(100% - 244px))}
+/* ortak alt sekme ve ev çizgisi */
+.uyg-kap>.alt-sekme{position:absolute;left:0;right:0;bottom:0;height:86px;z-index:20;background:transparent;overflow:visible;display:none}
+.uyg-kap>.alt-sekme.gorunur{display:block}
+.uyg-kap>.ev{position:absolute;left:0;right:0;bottom:0;height:20px;z-index:30;background:transparent;pointer-events:none}
+/* bildirim baloncuğu */
+.tost{position:absolute;left:50%;bottom:112px;z-index:60;width:max-content;max-width:330px;padding:12px 16px;border-radius:16px;background:rgba(17,17,17,.93);border:1px solid rgba(255,255,255,.14);color:#fff;font:500 14px/1.4 'Albert Sans',sans-serif;text-align:center;opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .2s,transform .2s}
+.tost.acik{opacity:1;transform:translate(-50%,0)}
+.tost.ust{top:calc(66px - var(--kirp,0px));bottom:auto;transform:translate(-50%,-10px)}
+.tost.ust.acik{transform:translate(-50%,0)}
+/* dokunulabilir yerler */
+[data-eylem],[data-git]{cursor:pointer}
+.ipucu [data-eylem],.ipucu [data-git]{outline:2px solid rgba(200,30,99,.85);outline-offset:2px;animation:ipucu .9s ease-out both}
+@keyframes ipucu{0%{outline-color:rgba(200,30,99,0)}25%{outline-color:rgba(200,30,99,.9)}100%{outline-color:rgba(200,30,99,0)}}
+/* geçişler */
+@keyframes gir-ileri{from{transform:translateX(100%)}to{transform:none}}
+@keyframes cik-ileri{from{transform:none;opacity:1}to{transform:translateX(-26%);opacity:.5}}
+@keyframes gir-geri{from{transform:translateX(-26%);opacity:.5}to{transform:none;opacity:1}}
+@keyframes cik-geri{from{transform:none}to{transform:translateX(100%)}}
+@keyframes gir-sekme{from{opacity:0}to{opacity:1}}
+.sayfa.a-gir-ileri{animation:gir-ileri .36s cubic-bezier(.2,.8,.2,1) both;box-shadow:-14px 0 30px rgba(0,0,0,.14)}
+.sayfa.a-cik-ileri{animation:cik-ileri .36s cubic-bezier(.2,.8,.2,1) both}
+.sayfa.a-gir-geri{animation:gir-geri .34s cubic-bezier(.2,.8,.2,1) both}
+.sayfa.a-cik-geri{animation:cik-geri .34s cubic-bezier(.2,.8,.2,1) both;z-index:3;box-shadow:-14px 0 30px rgba(0,0,0,.14)}
+.sayfa.a-gir-sekme{animation:gir-sekme .2s ease-out both}
+@media (prefers-reduced-motion:reduce){.sayfa{animation:none!important}.tost{transition:none}}
+
+/* ---- ekranlara eklenen durumlar ---- */
+.e-app-bugun .bg-not.tamam::before{background:var(--pink)!important;border-color:var(--pink)!important}
+.e-app-ders .ds-video img{transition:transform 14s linear}
+.e-app-ders.oynuyor .ds-video img{transform:scale(1.08)}
+.e-app-ders .ds-oyn{transition:opacity .25s,transform .25s}
+.e-app-ders.oynuyor .ds-oyn{opacity:.78;transform:scale(.86)}
+.e-app-ders .ds-oyn.dur svg{margin-left:0}
+.e-app-ders .ds-cubuk{touch-action:none}
+.e-app-ders .ds-cubuk::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+.e-app-canli .cn-yuv.ters{background:#fff;border-color:#fff}
+.e-app-canli .cn-yuv.ters svg{stroke:#111}
+.e-app-canli .cn-n{transition:background .3s,border-color .3s}
+.e-app-canli .cn-etk span{transition:color .3s}
+.e-app-canli .cn-etk span.su{color:#fff}
+.e-app-canli .cn-etk span.su b{color:var(--pink)}
+.e-app-hissettin .kayd{touch-action:pan-y;cursor:pointer}
+.e-app-hissettin .kayd::after{content:"";position:absolute;left:-10px;right:-10px;top:-8px;bottom:-8px}
+.e-app-hissettin .kayd .dolu,.e-app-hissettin .kayd .nota{transition:width .18s,left .18s}
+.e-app-hissettin .not-alan input,.e-app-kutuphane .kt-ara input,.e-app-asistan .yaz .alan input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 16px/1.2 'Albert Sans',sans-serif;color:var(--ink);padding:0;margin:0;-webkit-appearance:none;appearance:none}
+.e-app-kutuphane .kt-bos{margin-top:18px;padding:16px;border-radius:16px;background:var(--mist);font-size:13.5px;line-height:1.45;color:var(--grey)}
+.e-app-program .g.sec em{box-shadow:0 0 0 1.5px var(--ink)}
+.e-app-program .g.bugun.sec em{box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--pink)}
+.e-app-program .yuvar.acik{background:var(--ink);border-color:var(--ink);color:#fff}
+.e-app-program .yuvar.acik svg{stroke:#fff}
+.e-app-asistan .b small.ornek{display:block;margin-top:6px;font:500 10.5px/1 'Red Hat Mono',monospace;letter-spacing:.03em;color:var(--grey)}
+.e-app-asistan .b.yaziyor{display:flex;gap:5px;align-items:center;height:38px}
+.e-app-asistan .b.yaziyor i{width:7px;height:7px;border-radius:50%;background:#9C978E;animation:yaz 1s infinite}
+.e-app-asistan .b.yaziyor i:nth-child(2){animation-delay:.15s}
+.e-app-asistan .b.yaziyor i:nth-child(3){animation-delay:.3s}
+@keyframes yaz{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.e-app-asistan .b{animation:balon .25s ease-out both}
+@keyframes balon{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ masaüstü / tablet: çerçeve + açıklama ============ */
+html.masa .vitrin{min-height:100vh;box-sizing:border-box;display:grid;grid-template-columns:minmax(300px,400px) auto;justify-content:center;align-items:center;gap:76px;padding:24px 40px}
+html.masa .boyut{width:calc(412px * var(--s,1));height:calc(866px * var(--s,1))}
+html.masa .govde{position:relative;width:412px;height:866px;box-sizing:border-box;padding:11px;border-radius:64px;background:#141416;transform:scale(var(--s,1));transform-origin:0 0;box-shadow:inset 0 0 0 1.5px #2C2C31,0 60px 90px -46px rgba(30,22,12,.5),0 22px 40px -26px rgba(30,22,12,.35)}
+html.masa .uyg-kap{height:844px;border-radius:53px;isolation:isolate}
+html.masa .ada{position:absolute;top:22px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:70}
+html.masa .geri-ust{display:none}
+@media (max-width:979px){
+  html.masa .vitrin{grid-template-columns:auto;gap:0;padding-top:56px}
+  html.masa .panel{display:none}
+  html.masa .geri-ust{display:inline-flex;position:fixed;top:16px;left:18px}
+}
+.panel{font-size:15px;line-height:1.55;color:#2A2824}
+.panel a{color:inherit}
+.geri-link,.geri-ust{align-items:center;gap:8px;font:500 12.5px/1 'Red Hat Mono',monospace;letter-spacing:.03em;color:#6B675F;text-decoration:none}
+.geri-link{display:inline-flex;margin-bottom:38px}
+.geri-link:hover,.geri-ust:hover{color:#111}
+.pn-marka{display:inline-flex;align-items:center;gap:8px;font:300 18px/1 'Albert Sans',sans-serif;color:#111}
+.pn-marka svg{width:30px;height:20px}
+.pn-marka b{font-weight:500;letter-spacing:.04em}
+.pn-marka sup{font-size:9px}
+.panel h1{font:400 50px/1.02 'Bellefair',serif;letter-spacing:-.01em;margin:22px 0 14px;color:#111}
+.pn-giris{margin:0 0 26px;max-width:350px;color:#4A4740}
+.pn-porte{height:41px;margin:0 0 22px;background:repeating-linear-gradient(to bottom,#111 0 1px,transparent 1px 10px);opacity:.16}
+.pn-liste{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.pn-liste button{display:flex;align-items:baseline;gap:10px;width:100%;padding:7px 0;border:0;background:none;font:500 15px/1.3 'Albert Sans',sans-serif;color:#4A4740;text-align:left;cursor:pointer;border-bottom:1px solid transparent}
+.pn-liste button span{font:500 11.5px/1 'Red Hat Mono',monospace;color:#9C978E}
+.pn-liste button:hover{color:#111}
+.pn-liste button.aktif{color:#111;border-bottom-color:#111}
+.pn-liste button.aktif span{color:#C81E63}
+.pn-not{font-size:13.5px;line-height:1.5;color:#6B675F;margin:0 0 22px;max-width:360px}
+.pn-tel{padding:16px 18px;border-radius:18px;background:#fff;border:1px solid #E4E0D8;max-width:360px}
+.pn-tel b{display:block;font-weight:600;font-size:14.5px;margin-bottom:4px;color:#111}
+.pn-tel span{display:block;font-size:13.5px;line-height:1.45;color:#4A4740}
+.pn-tel code{display:block;margin:10px 0 12px;font:500 12px/1.45 'Red Hat Mono',monospace;color:#111;word-break:break-all}
+.pn-tel button{height:36px;padding:0 16px;border-radius:999px;border:1px solid #111;background:#111;color:#fff;font:600 13px/1 'Albert Sans',sans-serif;cursor:pointer}
+.pn-imza{margin:22px 0 0;font:500 11.5px/1 'Red Hat Mono',monospace;letter-spacing:.03em;color:#9C978E}
+
+/* ============ telefon: tam ekran ============ */
+html.telefon,html.telefon body{overflow:hidden;height:100%;overscroll-behavior:none}
+html.telefon body{position:fixed;inset:0;width:100%}
+html.telefon .panel,html.telefon .ada,html.telefon .ev,html.telefon .geri-ust{display:none}
+html.telefon .govde{position:fixed;inset:0;background:#fff}
+html.telefon .uyg-kap{position:absolute;top:var(--ust,0px);left:0;height:var(--H,844px);transform:scale(var(--s,1));transform-origin:0 0}
+html.telefon .sayfa .durum{visibility:hidden}
+html.telefon.bagimsiz .sayfa.acik-ust .durum{visibility:visible}
+</style>
+</head>
+<body>
+<div id="guvenli"></div>
+<div class="vitrin">
+ <aside class="panel" aria-label="Prototip hakkında">
+  <a class="geri-link" href="../">← Sunuma dön</a>
+  <div><span class="pn-marka"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M1.5 1.5 14 10 1.5 18.5Z M11 1.5 23.5 10 11 18.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Direct<b>DYNAMIC</b><sup>®</sup></span></div>
+  <h1>Uygulama prototipi</h1>
+  <p class="pn-giris">Telefondaki gibi dokunarak gezin. Boş bir yere dokunursanız tıklanabilir yerler pembe yanar.</p>
+  <div class="pn-porte"></div>
+  <ol class="pn-liste">
+   <li><button type="button" data-hedef="giris"><span>01</span>Giriş</button></li>
+   <li><button type="button" data-hedef="bugun"><span>02</span>Bugün</button></li>
+   <li><button type="button" data-hedef="canli"><span>03</span>Canlı ders</button></li>
+   <li><button type="button" data-hedef="hissettin"><span>04</span>Hissettin mi?</button></li>
+   <li><button type="button" data-hedef="kutuphane"><span>05</span>Dersler</button></li>
+   <li><button type="button" data-hedef="ders"><span>06</span>Ders oynatıcı</button></li>
+   <li><button type="button" data-hedef="program"><span>07</span>Program</button></li>
+   <li><button type="button" data-hedef="kamp"><span>08</span>Kamplar</button></li>
+   <li><button type="button" data-hedef="profil"><span>09</span>Profil</button></li>
+   <li><button type="button" data-hedef="bildirim"><span>10</span>Bildirimler</button></li>
+   <li><button type="button" data-hedef="asistan"><span>11</span>DD Asistan</button></li>
+  </ol>
+  <p class="pn-not">Ekranlar örnek veriyle hazırlandı. "2. aşama" etiketli özellikler ilk sürümde yer almaz.</p>
+  <div class="pn-tel">
+   <b>Telefonda açın</b>
+   <span>Bağlantıyı iPhone'da Safari ile açın. Paylaş → Ana Ekrana Ekle ile simgesinden tam ekran açılır.</span>
+   <code>tasarimmaniayapayzeka.github.io/deniz-demirasal-sunum/uygulama</code>
+   <button type="button" id="kopyala">Bağlantıyı kopyala</button>
+  </div>
+  <p class="pn-imza">Hazırlayan: TasarımMania · Aralık 2026</p>
+ </aside>
+ <a class="geri-ust" href="../">← Sunuma dön</a>
+ <div class="sahne-kap"><div class="boyut"><div class="govde" id="govde">
+  <div class="uyg-kap" id="olcek">
+<section class="sayfa esnek" data-ekran="giris" aria-label="Giriş">
+<div class="dd tel-e e-app-giris">
+ <div class="durum"><span>08:12</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+ <div class="ft sb gr-foto"><img src="../foto/bale-bar-sb.jpg" alt="Deniz Demirasal bale barında, siyah-beyaz portre"></div>
+ <div class="gr-perde"></div>
+ <div class="gr-ust">
+  <span class="ddlogo"><svg viewBox="0 0 30 20"><path d="M1.5 1.5 14 10 1.5 18.5Z M11 1.5 23.5 10 11 18.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Direct<b>DYNAMIC</b><sup>®</sup></span>
+  <span class="gr-imza">Deniz Demirasal'ın yöntemi</span>
+ </div>
+ <div class="gr-alt">
+  <div class="gr-baslik"><h1>Hissettin mi?</h1></div>
+  <p class="gr-cumle">Programın, kayıtlı derslerin ve canlı ders bağlantın tek bir yerde.</p>
+  <div class="gr-dugmeler"><a class="btn beyaz">Üye ol</a><a class="btn cizgi">Giriş yap</a></div>
+ </div>
+ <div class="ev-cizgi beyaz"></div>
+</div>
+</section>
+<section class="sayfa" data-ekran="bugun" aria-label="Bugün">
+<div class="dd tel-e e-app-bugun">
+ <div class="durum"><span>14:48</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+ <header class="bg-bas">
+  <div><span class="bg-tarih">Perşembe, 10 Aralık</span><h1>İyi günler, Zeynep</h1></div>
+  <span class="bg-profil" aria-label="Profil">Z</span>
+ </header>
+ <div class="bg-ic">
+  <article class="bg-canli">
+   <div class="ft sb"><img src="../foto/portre-oturan.jpg" alt="Deniz Demirasal beyaz fonda bağdaş kurmuş, dik oturuşta"></div>
+   <div class="bg-govde">
+    <div class="bg-satir"><b>Sıradaki canlı ders</b><span>2. seviye</span></div>
+    <h2>Çember ile ritim akışı</h2>
+    <p class="bg-kim">Bugün 19:00 · Deniz Demirasal ile</p>
+    <div class="bg-alt">
+     <div class="bg-sayac"><b>4 sa 12 dk</b><small>sonra başlıyor</small></div>
+     <div class="bg-katil"><a class="btn pembe">Derse katıl</a><small>Zoom'da açılır</small></div>
+    </div>
+   </div>
+  </article>
+
+  <section class="bg-hafta">
+   <div class="bg-hbas"><h3>Bu hafta</h3><span class="mono"><b>2</b> / 3 ders</span></div>
+   <div class="bg-dizek">
+    <div class="porte"></div>
+    <i class="bg-not" style="left:16%;top:-4.5px"></i>
+    <i class="bg-not" style="left:50%;top:-9.5px"></i>
+    <i class="bg-not bugun" style="left:84%;top:-14.5px"></i>
+   </div>
+   <div class="bg-gunler"><span style="left:16%">Pzt</span><span style="left:50%">Çar</span><span class="bugun" style="left:84%">Bugün</span></div>
+  </section>
+
+  <a class="bg-kitap">
+   <div class="bg-kapak"><svg viewBox="0 0 30 20"><path d="M1.5 1.5 14 10 1.5 18.5Z M11 1.5 23.5 10 11 18.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Mat 1</span></div>
+   <div class="bg-ky"><small>Kitaptan</small><h4>Mat 1 repertuvarı</h4><p>28 hareket · 12'si okundu</p><div class="bar"><i style="width:43%"></i></div></div>
+   <svg class="bg-ok" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+  </a>
+
+  <div class="bg-kamp" data-git="kamp">
+   <svg viewBox="0 0 24 24"><path d="M12 4v14M12 4c3 3 6 7 7 12H12M12 6C9.5 9 7 12.5 6 16h6M4 20h16"/></svg>
+   <div><b>Alaçatı yaz kampı</b>Haziran 2027 · 5 yer kaldı</div>
+   <span class="hap">İncele</span>
+  </div>
+ </div>
+ <nav class="sekme">
+  <a class="on" data-git="bugun"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1Z"/></svg>Bugün</a>
+  <a data-git="kutuphane"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg>Dersler</a>
+  <a data-git="program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Program</a>
+  <a data-git="kamp"><svg viewBox="0 0 24 24"><path d="M12 4v14M12 4c3 3 6 7 7 12H12M12 6C9.5 9 7 12.5 6 16h6M4 20h16"/></svg>Kamplar</a>
+  <a data-git="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.6 11.8-3.6 13 0"/></svg>Profil</a>
+ </nav><div class="ev-cizgi"></div>
+</div>
+</section>
+<section class="sayfa" data-ekran="canli" aria-label="Canlı ders">
+<div class="dd tel-e e-app-canli">
+ <div class="durum beyaz"><span>19:32</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+ <div class="cn-ust">
+  <span class="cn-canli"><i></i>CANLI</span>
+  <span class="cn-sure">32:14</span>
+  <span class="cn-kisi"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 18.5c.9-3 10.1-3 11 0M15.5 6.4a3 3 0 0 1 0 5.4M17.6 14.6c1.5.5 2.5 1.7 2.9 3.4"/></svg>18 kişi</span>
+ </div>
+ <div class="ft sb cn-video">
+  <img src="../foto/workshop-alacati-reformer.jpg" alt="Deniz Demirasal stüdyoda bir öğrencisine hareketi gösteriyor">
+  <span class="hap f2 cn-asama">2. aşama</span>
+  <span class="cn-ad"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg>Deniz Demirasal</span>
+  <span class="cn-sev">2. seviye</span>
+ </div>
+ <div class="cn-kare">
+  <div class="sen"><span class="cn-bas">Z</span><small>Sen</small><svg class="cn-mik" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M4 4l16 16"/></svg></div>
+  <div><span class="cn-bas">B</span><svg class="cn-mik" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M4 4l16 16"/></svg></div>
+  <div><span class="cn-bas">N</span><svg class="cn-mik" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M4 4l16 16"/></svg></div>
+  <div><span class="cn-arti">+15</span></div>
+ </div>
+ <div class="cn-hareket">
+  <div class="cn-hbas">
+   <div><small>Hareket 9</small><h2>Bacaklar tavana</h2></div>
+   <div class="cn-say"><b>3</b><span>nefes al</span></div>
+  </div>
+  <div class="cn-porte">
+   <div class="porte beyaz"></div><i class="cn-cizgi"></i>
+   <i class="cn-n" style="left:7%;top:30px"></i>
+   <i class="cn-n" style="left:19%;top:25px"></i>
+   <i class="cn-n simdi" style="left:31%;top:20px"></i>
+   <i class="cn-n sira" style="left:43%;top:15px"></i>
+   <i class="cn-n sira" style="left:57%;top:15px"></i>
+   <i class="cn-n sira" style="left:69%;top:20px"></i>
+   <i class="cn-n sira" style="left:81%;top:25px"></i>
+   <i class="cn-n sira" style="left:93%;top:30px"></i>
+  </div>
+  <div class="cn-etk"><span>Nefes al <b>4</b></span><span>ver <b>4</b></span></div>
+ </div>
+ <div class="cn-kontrol">
+  <span class="cn-yuv" aria-label="Mikrofon kapalı"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5M4 4l16 16"/></svg></span>
+  <span class="cn-yuv" aria-label="Kamera açık"><svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="12" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg></span>
+  <a class="cn-cik"><svg viewBox="0 0 24 24"><path d="M14 4.5h4a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5h-4M10 8l-4 4 4 4M6 12h9"/></svg>Dersten çık</a>
+ </div>
+ <div class="ev-cizgi beyaz"></div>
+</div>
+</section>
+<section class="sayfa" data-ekran="hissettin" aria-label="Hissettin mi?">
+<div class="dd tel-e e-app-hissettin">
+  <div class="durum"><span>21:12</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+
+  <header class="uyg-ust">
+    <span class="geri"><svg class="ik" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>Bugün</span>
+    <span class="btn pembe k">Kaydet</span>
+  </header>
+
+  <section class="baslik">
+    <h1>Hissettin mi?</h1>
+    <p class="ders">Çember ile ritim akışı</p>
+    <p class="ne">Az önce biten canlı ders · 2. seviye</p>
+  </section>
+
+  <section class="olcekler" aria-label="Ders sonrası his">
+    <div class="olcek">
+      <div class="olcek-ust"><h3>Duruş</h3><span class="deger">dik</span></div>
+      <div class="satir"><span>dağınık</span><div class="kayd"><span class="dolu" style="width:75%"></span><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i><b class="nota" style="left:75%"></b></div><span>hizalı</span></div>
+    </div>
+    <div class="olcek">
+      <div class="olcek-ust"><h3>Nefes</h3><span class="deger">düzenli</span></div>
+      <div class="satir"><span>kısa</span><div class="kayd"><span class="dolu" style="width:50%"></span><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i><b class="nota" style="left:50%"></b></div><span>derin</span></div>
+    </div>
+    <div class="olcek">
+      <div class="olcek-ust"><h3>Enerji</h3><span class="deger">dinç</span></div>
+      <div class="satir"><span>düşük</span><div class="kayd"><span class="dolu" style="width:75%"></span><i style="left:0"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i><b class="nota" style="left:75%"></b></div><span>canlı</span></div>
+    </div>
+  </section>
+
+  <div class="not-alan"><span>Bugün bedeninde ne fark ettin?</span><svg class="ik" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg></div>
+
+  <div class="riza">
+    <div><b>İsteğe bağlı ölçüm<span class="hap f2 rz-asama">2. aşama</span></b><span>Kapalı. Açmak için açık rızan istenir.</span></div>
+    <span class="anahtar" role="switch" aria-checked="false" aria-label="İsteğe bağlı ölçüm"></span>
+  </div>
+
+  <section class="gecmis" aria-label="Son 6 ders">
+    <div class="gecmis-ust">
+      <b>Son 6 ders</b>
+      <div class="lej">
+        <span><svg viewBox="0 0 16 4"><path d="M0 2h16" stroke="#111" stroke-width="1.6"/></svg>Duruş</span>
+        <span><svg viewBox="0 0 16 4"><path d="M0 2h16" stroke="#111" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>Nefes</span>
+        <span><svg viewBox="0 0 16 4"><path d="M0 2h16" stroke="#A29E96" stroke-width="1.6"/></svg>Enerji</span>
+      </div>
+    </div>
+    <svg class="grafik" viewBox="0 0 318 92" aria-hidden="true">
+      <g stroke="#DCD7CE" stroke-width="1">
+        <path d="M0 8.5h318M0 20.5h318M0 32.5h318M0 44.5h318M0 56.5h318"/>
+      </g>
+      <path d="M300 4v62" stroke="#E4E0D8" stroke-width="1" stroke-dasharray="2 3"/>
+      <polyline points="24,42 80,46 136,38 192,34 248,30 300,18" fill="none" stroke="#A29E96" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="24,52 80,48 136,44 192,40 248,36 300,32" fill="none" stroke="#111" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="24,48 80,40 136,42 192,30 248,26 300,14" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="300" cy="14" r="3.6" fill="#C81E63"/>
+      <text x="24" y="84" text-anchor="middle">Pzt</text>
+      <text x="80" y="84" text-anchor="middle">Çar</text>
+      <text x="136" y="84" text-anchor="middle">Per</text>
+      <text x="192" y="84" text-anchor="middle">Pzt</text>
+      <text x="248" y="84" text-anchor="middle">Çar</text>
+      <text x="300" y="84" text-anchor="middle">Bugün</text>
+    </svg>
+  </section>
+
+  <nav class="sekme">
+   <a class="on" data-git="bugun"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1Z"/></svg>Bugün</a>
+   <a data-git="kutuphane"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg>Dersler</a>
+   <a data-git="program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Program</a>
+   <a data-git="kamp"><svg viewBox="0 0 24 24"><path d="M12 4v14M12 4c3 3 6 7 7 12H12M12 6C9.5 9 7 12.5 6 16h6M4 20h16"/></svg>Kamplar</a>
+   <a data-git="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.6 11.8-3.6 13 0"/></svg>Profil</a>
+  </nav><div class="ev-cizgi"></div>
+</div>
+</section>
+<section class="sayfa" data-ekran="kutuphane" aria-label="Dersler">
+<div class="dd tel-e e-app-kutuphane">
+ <div class="durum"><span>14:52</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+ <header class="kt-bas">
+  <h1>Dersler</h1>
+  <a class="kt-indir"><svg viewBox="0 0 24 24"><path d="M7 4.5h10a1 1 0 0 1 1 1v14l-6-4-6 4v-14a1 1 0 0 1 1-1Z"/></svg>Listem <b>3</b></a>
+ </header>
+ <div class="kt-ic">
+  <div class="kt-ara"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>Ders, hareket ya da malzeme ara</div>
+  <div class="kt-sira"><span class="kt-et">Seviye</span><div class="kt-kay"><span class="hap dolu">Tümü</span><span class="hap">1</span><span class="hap">2</span><span class="hap">2 devam</span><span class="hap">3</span></div></div>
+  <div class="kt-sira"><span class="kt-et">Malzeme</span><div class="kt-kay kt-akan"><span class="hap">Bant</span><span class="hap">Top</span><span class="hap">Çember</span><span class="hap">Rulo</span><span class="hap">Strap</span><span class="hap">Ayak ağırlığı</span><span class="hap">Oklava</span></div></div>
+
+  <div class="kt-liste">
+   <div class="kt-lbas"><h3>Kayıtlı dersler</h3><span>Tümünü gör</span></div>
+   <a class="kt-devam">
+    <div class="ft sb"><img src="../foto/workshop-bar.jpg" alt="Matta temel akış dersi, Deniz Demirasal öğrencisini izliyor"><span class="kt-oyn"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5Z"/></svg></i></span></div>
+    <div class="kt-dy"><small>Kaldığın yerden</small><h4>Mat 1 · Temel akış</h4><p>45 dk · 1. seviye · 36 dk kaldı</p><div class="bar pembe"><i style="width:20%"></i></div></div>
+   </a>
+   <div class="kt-ders">
+    <div class="ft sb"><img src="../foto/workshop-cember.jpg" alt="Deniz Demirasal bantla omuz çalışması gösteriyor" style="object-position:55% 62%"></div>
+    <div class="kt-dd"><b>Bantla omuz ve sırt</b><span>30 dk · 1. seviye · bant</span></div>
+    <span class="kt-durum var" aria-label="İzlendi"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9"/></svg></span>
+   </div>
+   <div class="kt-ders">
+    <div class="ft sb"><img src="../foto/workshop-top.jpg" alt="Deniz Demirasal top ile karın çalışmasında öğrencisini düzeltiyor" style="object-position:60% 40%"></div>
+    <div class="kt-dd"><b>Topla karın ve nefes</b><span>35 dk · 2. seviye · top</span></div>
+    <span class="kt-durum" aria-label="Listeme ekle"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+   </div>
+   <div class="kt-ders">
+    <div class="ft sb"><img src="../foto/workshop-duzeltme.jpg" alt="Deniz Demirasal strapla esneme hareketinde öğrencisinin bacağını yönlendiriyor" style="object-position:60% 45%"></div>
+    <div class="kt-dd"><b>Strap ve ruloyla esneme</b><span>25 dk · 2 devam · strap, rulo</span></div>
+    <span class="kt-durum" aria-label="Listeme ekle"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+   </div>
+  </div>
+ </div>
+ <nav class="sekme">
+  <a data-git="bugun"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1Z"/></svg>Bugün</a>
+  <a class="on" data-git="kutuphane"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg>Dersler</a>
+  <a data-git="program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Program</a>
+  <a data-git="kamp"><svg viewBox="0 0 24 24"><path d="M12 4v14M12 4c3 3 6 7 7 12H12M12 6C9.5 9 7 12.5 6 16h6M4 20h16"/></svg>Kamplar</a>
+  <a data-git="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.6 11.8-3.6 13 0"/></svg>Profil</a>
+ </nav><div class="ev-cizgi"></div>
+</div>
+</section>
+<section class="sayfa" data-ekran="ders" aria-label="Ders oynatıcı">
+<div class="dd tel-e e-app-ders">
+ <div class="ft sb ds-video">
+  <img src="../foto/miori-story.jpg" alt="Matta çalışan öğrenci, yanında hareketi izleyen eğitmen">
+  <div class="ds-perde"></div>
+ </div>
+ <div class="durum beyaz"><span>14:55</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+ <div class="ds-ust">
+  <span aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span>
+  <span aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/></svg></span>
+ </div>
+ <span class="ds-oyn" aria-label="Oynat"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5Z"/></svg></span>
+ <div class="ds-ilerle">
+  <div class="ds-zaman"><span>09:12</span><span>45:00</span></div>
+  <div class="ds-cubuk">
+   <i style="width:13.3%"><b style="width:100%"></b></i>
+   <i class="su" style="width:53.3%"><b style="width:13%"></b></i>
+   <i style="width:15.6%"></i>
+   <i style="width:17.8%"></i>
+   <span class="ds-tut" style="left:20.6%"></span>
+  </div>
+ </div>
+
+ <div class="ds-ic">
+  <small>1. seviye · 45 dk · Deniz Demirasal</small>
+  <h1>Mat 1 · Temel akış</h1>
+  <div class="ds-dug">
+   <a class="btn cizgi k"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>İndir<span class="hap f2 ds-asama">2. aşama</span></a>
+   <a class="btn cizgi k"><svg viewBox="0 0 24 24"><path d="M4.5 19.5 5.5 15 15.8 4.7a2 2 0 0 1 2.9 0l.6.6a2 2 0 0 1 0 2.9L9 18.5Z"/><path d="M14 6.5 17.5 10"/></svg>Not al</a>
+  </div>
+
+  <div class="ds-bas"><h3>Bölümler</h3><span>4 bölüm</span></div>
+  <ol class="ds-bolum">
+   <li><em>00:00</em><span>Isınma</span><u>6 dk</u></li>
+   <li class="su"><em>06:00</em><span>Mat 1 repertuvarı</span><u>24 dk</u></li>
+   <li><em>30:00</em><span>Nefes</span><u>7 dk</u></li>
+   <li><em>37:00</em><span>Esneme</span><u>8 dk</u></li>
+  </ol>
+
+  <div class="ds-bas"><h3>Hareketler</h3><span>örnek adlar</span></div>
+  <ol class="ds-hareket">
+   <li><em>01</em>Hundred</li>
+   <li><em>02</em>Roll Up</li>
+   <li class="su"><em>03</em>One Leg Circle</li>
+   <li><em>04</em>Rolling Like a Ball</li>
+  </ol>
+ </div>
+ <nav class="sekme">
+  <a data-git="bugun"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1Z"/></svg>Bugün</a>
+  <a class="on" data-git="kutuphane"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg>Dersler</a>
+  <a data-git="program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Program</a>
+  <a data-git="kamp"><svg viewBox="0 0 24 24"><path d="M12 4v14M12 4c3 3 6 7 7 12H12M12 6C9.5 9 7 12.5 6 16h6M4 20h16"/></svg>Kamplar</a>
+  <a data-git="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.6 11.8-3.6 13 0"/></svg>Profil</a>
+ </nav><div class="ev-cizgi"></div>
+</div>
+</section>
+<section class="sayfa" data-ekran="program" aria-label="Program">
+<div class="dd tel-e e-app-program">
+  <div class="durum"><span>12:30</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+
+  <header class="uyg-ust">
+    <h1>Program</h1>
+    <span class="donem">30 Kas - 24 Ara</span>
+  </header>
+
+  <section class="sev">
+    <div class="sev-ust"><h2>2. seviye</h2><span class="kac">4 haftanın 2.si</span></div>
+    <div class="dilim" aria-label="Seviye ilerlemesi"><i class="tam"></i><i class="yari"></i><i></i><i></i></div>
+    <p>Bu dönem 12 canlı ders ve 2 anatomi oturumu.</p>
+  </section>
+
+  <section class="takvim" aria-label="4 haftalık takvim">
+    <div class="gunler"><span></span><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+
+    <div class="hafta"><b>1. hafta</b>
+      <div class="g gecti"><em>30</em><i class="m d"></i></div>
+      <div class="g gecti"><em>1</em><i class="m y"></i></div>
+      <div class="g gecti"><em>2</em><i class="m d"></i></div>
+      <div class="g gecti"><em>3</em><i class="m d"></i></div>
+      <div class="g gecti"><em>4</em><i class="m y"></i></div>
+      <div class="g gecti"><em>5</em><i class="m ad"></i></div>
+      <div class="g gecti"><em>6</em><i class="m y"></i></div>
+    </div>
+
+    <div class="hafta bu"><b>2. hafta</b>
+      <div class="g gecti"><em>7</em><i class="m d"></i></div>
+      <div class="g gecti"><em>8</em><i class="m y"></i></div>
+      <div class="g gecti"><em>9</em><i class="m d"></i></div>
+      <div class="g bugun"><em>10</em><i class="m s"></i></div>
+      <div class="g"><em>11</em><i class="m y"></i></div>
+      <div class="g"><em>12</em><i class="m y"></i></div>
+      <div class="g"><em>13</em><i class="m y"></i></div>
+    </div>
+
+    <div class="hafta"><b>3. hafta</b>
+      <div class="g"><em>14</em><i class="m s"></i></div>
+      <div class="g"><em>15</em><i class="m y"></i></div>
+      <div class="g"><em>16</em><i class="m s"></i></div>
+      <div class="g"><em>17</em><i class="m s"></i></div>
+      <div class="g"><em>18</em><i class="m y"></i></div>
+      <div class="g"><em>19</em><i class="m a"></i></div>
+      <div class="g"><em>20</em><i class="m y"></i></div>
+    </div>
+
+    <div class="hafta"><b>4. hafta</b>
+      <div class="g"><em>21</em><i class="m s"></i></div>
+      <div class="g"><em>22</em><i class="m y"></i></div>
+      <div class="g"><em>23</em><i class="m s"></i></div>
+      <div class="g"><em>24</em><i class="m s"></i></div>
+      <div class="g"><em>25</em><i class="m y"></i></div>
+      <div class="g"><em>26</em><i class="m y"></i></div>
+      <div class="g"><em>27</em><i class="m y"></i></div>
+    </div>
+
+    <div class="lejant"><span><i class="m d"></i>Yapılan ders</span><span><i class="m s"></i>Sıradaki</span><span><i class="m a"></i>Anatomi</span></div>
+  </section>
+
+  <section class="anatomi kart" aria-label="Sıradaki anatomi oturumu">
+    <div class="tarih"><span>CMT</span><b>19</b><span>ARA</span></div>
+    <div>
+      <h3>Anatomi oturumu</h3>
+      <p>Fizyoterapist eşliğinde</p>
+      <p class="mono">11:00 · Zoom'dan canlı</p>
+    </div>
+    <span class="yuvar" aria-label="Hatırlat"><svg class="ik" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 20.8a2 2 0 0 0 4 0"/></svg></span>
+  </section>
+
+  <section class="malzeme">
+    <p>Bu haftanın malzemeleri</p>
+    <div class="haplar"><span class="hap">Çember</span><span class="hap">Bant</span><span class="hap">Rulo</span></div>
+  </section>
+
+  <nav class="sekme">
+   <a data-git="bugun"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1Z"/></svg>Bugün</a>
+   <a data-git="kutuphane"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg>Dersler</a>
+   <a class="on" data-git="program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Program</a>
+   <a data-git="kamp"><svg viewBox="0 0 24 24"><path d="M12 4v14M12 4c3 3 6 7 7 12H12M12 6C9.5 9 7 12.5 6 16h6M4 20h16"/></svg>Kamplar</a>
+   <a data-git="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.6 11.8-3.6 13 0"/></svg>Profil</a>
+  </nav><div class="ev-cizgi"></div>
+</div>
+</section>
+<section class="sayfa" data-ekran="kamp" aria-label="Kamplar">
+<div class="dd tel-e e-app-kamp">
+  <div class="durum"><span>12:32</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+
+  <header class="uyg-ust">
+    <h1>Kamplar</h1>
+    <span class="yuvar" aria-label="Haritada gör"><svg class="ik" viewBox="0 0 24 24"><path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2Z"/><path d="M9 4.5v13M15 6.5v13"/></svg></span>
+  </header>
+
+  <div class="suzgec"><span class="hap dolu">Tümü</span><span class="hap">Kamp</span><span class="hap">Workshop</span></div>
+
+  <article class="kamp">
+    <div class="ft sb">
+      <img src="../foto/windsurf-kiyi.jpg" alt="Deniz Demirasal kıyıda windsurf yelkeninin başında">
+      <div class="ft-yazi"><h2>Alaçatı</h2><p>Yaz kampı · 3 gün stüdyo ve deniz</p></div>
+    </div>
+    <div class="kamp-govde">
+      <div class="kamp-satir"><span class="tarih">Haziran 2027</span><span class="kalan">5 yer kaldı</span></div>
+      <div class="yer-bilgi"><svg class="ik" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>DD Deniz Demirasal Studio, Alaçatı</div>
+      <span class="btn pembe">Ön kayıt bırak</span>
+    </div>
+  </article>
+
+  <section class="ws">
+    <div class="ws-ust"><h3>Workshoplar</h3><span>Tümünü gör</span></div>
+    <div class="ws-satir">
+      <div class="ft sb"><img src="../foto/studyo-grup.jpg" alt="Direct Dynamic katılımcıları toplu fotoğrafta" style="object-position:50% 40%"></div>
+      <div><b>İstanbul</b><span>Şubat 2027 · 2 gün</span></div>
+      <svg class="ik" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </div>
+    <div class="ws-satir">
+      <div class="ft sb"><img src="../foto/workshop-sunum-ekran.jpg" alt="Direct Dynamic workshopunda perdeye yansıtılan hareketler ve matta katılımcılar" style="object-position:50% 45%"></div>
+      <div><b>Ankara</b><span>Mart 2027 · tek gün</span></div>
+      <svg class="ik" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </div>
+  </section>
+
+  <nav class="sekme">
+   <a data-git="bugun"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1Z"/></svg>Bugün</a>
+   <a data-git="kutuphane"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg>Dersler</a>
+   <a data-git="program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Program</a>
+   <a class="on" data-git="kamp"><svg viewBox="0 0 24 24"><path d="M12 4v14M12 4c3 3 6 7 7 12H12M12 6C9.5 9 7 12.5 6 16h6M4 20h16"/></svg>Kamplar</a>
+   <a data-git="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.6 11.8-3.6 13 0"/></svg>Profil</a>
+  </nav><div class="ev-cizgi"></div>
+</div>
+</section>
+<section class="sayfa" data-ekran="profil" aria-label="Profil">
+<div class="dd tel-e e-app-profil">
+  <div class="durum"><span>12:35</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+
+  <header class="uyg-ust">
+    <h1>Profil</h1>
+    <span class="duzenle">Düzenle</span>
+  </header>
+
+  <section class="kim">
+    <div class="harf">Z</div>
+    <div><h2>Zeynep</h2><p>Ekim 2026'dan beri üye · 3. dönem</p></div>
+  </section>
+
+  <section class="uyelik" aria-label="Üyelik">
+    <div class="porte beyaz"></div>
+    <div class="ust">
+      <span class="ddlogo"><svg viewBox="0 0 30 20"><path d="M1.5 1.5 14 10 1.5 18.5Z M11 1.5 23.5 10 11 18.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Direct<b>DYNAMIC</b></span>
+      <span class="aktif">Online üyelik</span>
+    </div>
+    <h3>2. seviye</h3>
+    <div class="alt">
+      <div><span>Dönem bitişi</span><b>24 Ara 2026</b></div>
+      <span class="btn beyaz">Yenile</span>
+    </div>
+  </section>
+
+  <section class="grup g1" aria-label="Hesap">
+    <div class="sat"><svg class="ik" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg><b>Ödemeler</b><span class="deg">Son ödeme 30 Kas</span><svg class="ik ok-k" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+    <div class="sat"><svg class="ik" viewBox="0 0 24 24"><path d="M4 19.5h5v-5h5v-5h6"/><path d="M16.5 6.5 20 9.5l-3.5 3"/></svg><b>Seviye geçmişi</b><span class="deg">2 dönem tamam</span><svg class="ik ok-k" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+    <div class="sat"><svg class="ik" viewBox="0 0 24 24"><path d="M4 5.5c3-1.3 5.7-1.3 8 .8 2.3-2.1 5-2.1 8-.8V19c-3-1.3-5.7-1.3-8 .8-2.3-2.1-5-2.1-8-.8Z"/><path d="M12 6.3v13.5"/></svg><b>Kitaplarım</b><span class="deg">3 kitap</span><svg class="ik ok-k" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+  </section>
+
+  <section class="grup g2" aria-label="Ayarlar">
+    <div class="sat"><svg class="ik" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 20.8a2 2 0 0 0 4 0"/></svg><b>Bildirimler</b><span class="deg">Açık</span><svg class="ik ok-k" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+    <div class="sat"><svg class="ik" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg><b>Dil</b><span class="dil"><i class="on">TR</i><i>EN</i></span><span></span></div>
+    <div class="sat"><svg class="ik" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg><b>Gizlilik ve izinler</b><span class="hap">KVKK</span><svg class="ik ok-k" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+    <div class="sat"><svg class="ik" viewBox="0 0 24 24"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-6l-4.5 3.5V16H7a2.5 2.5 0 0 1-2.5-2.5Z"/></svg><b>Yardım</b><span class="deg">DD Asistan</span><svg class="ik ok-k" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+  </section>
+
+  <nav class="sekme">
+   <a data-git="bugun"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1Z"/></svg>Bugün</a>
+   <a data-git="kutuphane"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg>Dersler</a>
+   <a data-git="program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Program</a>
+   <a data-git="kamp"><svg viewBox="0 0 24 24"><path d="M12 4v14M12 4c3 3 6 7 7 12H12M12 6C9.5 9 7 12.5 6 16h6M4 20h16"/></svg>Kamplar</a>
+   <a class="on" data-git="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.6 11.8-3.6 13 0"/></svg>Profil</a>
+  </nav><div class="ev-cizgi"></div>
+</div>
+</section>
+<section class="sayfa" data-ekran="bildirim" aria-label="Bildirimler">
+<div class="dd tel-e e-app-bildirim">
+  <div class="duvar"><img src="../foto/windsurf-hiz.jpg" alt="Deniz Demirasal windsurf yaparken, kilit ekranı arka planı"></div>
+  <div class="durum beyaz"><span></span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+
+  <div class="kilit"><svg class="ik" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></div>
+
+  <div class="saat">
+    <p>Perşembe 10 Aralık</p>
+    <b>18:00</b>
+  </div>
+
+  <div class="cam-k b1">
+    <span class="bd-simge"><svg viewBox="0 0 25 20"><path d="M1.5 1.5 14 10 1.5 18.5Z M11 1.5 23.5 10 11 18.5Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <div>
+      <div class="ust"><b>Direct Dynamic</b><span>şimdi</span></div>
+      <p class="t">Canlı ders 19:00'da</p>
+      <p>2. seviye · Zoom bağlantın hazır.</p>
+    </div>
+  </div>
+
+  <div class="cam-k b2">
+    <span class="bd-simge"><svg viewBox="0 0 25 20"><path d="M1.5 1.5 14 10 1.5 18.5Z M11 1.5 23.5 10 11 18.5Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+    <div>
+      <div class="ust"><b>Direct Dynamic</b><span>09:30</span></div>
+      <p class="t">Günlüğün seni bekliyor</p>
+      <p>Dünkü dersini 30 saniyede not et.</p>
+    </div>
+  </div>
+
+  <div class="widget" aria-label="Haftalık ders ilerlemesi">
+    <div class="sol">
+      <svg viewBox="0 0 25 20"><path d="M1.5 1.5 14 10 1.5 18.5Z M11 1.5 23.5 10 11 18.5Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <div><span>Bu hafta</span><b>2/3</b></div>
+    </div>
+    <div class="gunler">
+      <div class="gun"><i class="tam"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></i><span>Pzt</span></div>
+      <div class="gun"><i class="tam"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></i><span>Çar</span></div>
+      <div class="gun"><i class="bugun"></i><span>Per</span></div>
+    </div>
+  </div>
+
+  <span class="kose sol" aria-label="Fener"><svg class="ik" viewBox="0 0 24 24"><path d="M8 3h8v3.5l-2 3V21h-4V9.5l-2-3Z"/><path d="M8 6.5h8M12 13v2.5"/></svg></span>
+  <span class="kose sag" aria-label="Kamera"><svg class="ik" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7 10 4.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.4"/></svg></span>
+  <div class="ev-cizgi beyaz"></div>
+</div>
+</section>
+<section class="sayfa esnek" data-ekran="asistan" aria-label="DD Asistan">
+<div class="dd tel-e e-app-asistan">
+  <div class="durum"><span>19:48</span><span class="sag"><i class="sinyal"></i><i class="wifi"></i><i class="pil"></i></span></div>
+  <header class="uyg-ust">
+    <span class="geri" title="Geri"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></span>
+    <span class="av"><svg viewBox="0 0 30 20"><path d="M1.5 1.5 14 10 1.5 18.5Z M11 1.5 23.5 10 11 18.5Z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+    <div class="kimlik"><strong>DD Asistan</strong><span>Yöntem ve hareket soruları</span></div>
+    <span class="bilgi" title="Asistan hakkında"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span>
+  </header>
+
+  <div class="uyg-ic">
+    <p class="sistem">Yapay zekâ asistanı: tanı koymaz, tedavi önermez.</p>
+    <p class="b ben">Roll up yaparken belim ağrıyor.</p>
+    <div class="b o">
+      <p>Ağrı varken hareketi zorlamayın, bugünlük bırakın.</p>
+      <p>Hızlı kalkmak ya da nefesi tutmak beli zorlayabilir.</p>
+      <div class="uyari"><svg viewBox="0 0 24 24"><path d="M12 4 3 19.5h18Z"/><path d="M12 10v4.5"/><path d="M12 17h.01"/></svg><span>Ağrı sürüyorsa ya da bacağınıza yayılıyorsa bir hekime veya fizyoterapiste danışın.</span></div>
+    </div>
+    <div class="grup">
+      <p>Kayıtlı derste hazırlığı var:</p>
+      <div class="ders">
+        <div class="ft sb"><img src="../foto/workshop-sunum-ekran.jpg" alt="Direct Dynamic dersinde perdeye yansıtılan hareket görselleri"><span class="oynat"><svg viewBox="0 0 12 12"><path d="M2 1v10l9-5Z"/></svg></span></div>
+        <div class="bilgiler">
+          <span class="ust-y">Kayıtlı ders · örnek ad</span>
+          <strong>Roll up'a hazırlık</strong>
+          <span class="alt-y">Bölüm 06:20'de başlar · 5 dk</span>
+        </div>
+      </div>
+      <div class="ilet">
+        <span>İsterseniz sorunuzu iletebilirim.</span>
+        <a class="btn pembe"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-5 16-3.5-6.5Z"/><path d="M11.5 13.5 20 4"/></svg>Deniz Hanım'a ilet</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hizli">
+    <a>Bölümü aç</a><a>Daha hafif bir hareket</a><a>Ağrım sürüyor</a>
+  </div>
+  <div class="yaz">
+    <div class="alan">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Mesaj yazın</span>
+      <svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V20"/></svg>
+    </div>
+    <span class="gonder"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+  </div>
+  <div class="ev-cizgi"></div>
+</div>
+</section>
+   <div class="dd alt-sekme" id="altSekme"><nav class="sekme">
+  <a data-git="bugun"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1Z"/></svg>Bugün</a>
+  <a data-git="kutuphane"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5Z"/></svg>Dersler</a>
+  <a data-git="program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Program</a>
+  <a data-git="kamp"><svg viewBox="0 0 24 24"><path d="M12 4v14M12 4c3 3 6 7 7 12H12M12 6C9.5 9 7 12.5 6 16h6M4 20h16"/></svg>Kamplar</a>
+  <a data-git="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5.5 19.5c1.2-3.6 11.8-3.6 13 0"/></svg>Profil</a>
+ </nav></div>
+   <div class="dd ev" id="ev"><div class="ev-cizgi"></div></div>
+   <div class="tost" id="tost" role="status" aria-live="polite"></div>
+  </div>
+  <div class="ada"></div>
+ </div></div></div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var kok=document.documentElement, olcek=document.getElementById('olcek'), govde=document.getElementById('govde');
+  var altSekme=document.getElementById('altSekme'), ev=document.getElementById('ev'), tostEl=document.getElementById('tost');
+  var tema=document.getElementById('tema'), probe=document.getElementById('guvenli');
+  var azHareket=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var bagimsiz=!!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+  var S={}; [].forEach.call(document.querySelectorAll('.sayfa'),function(s){S[s.getAttribute('data-ekran')]=s;});
+  var ADLAR={giris:'Giriş',bugun:'Bugün',canli:'Canlı ders',hissettin:'Hissettin mi?',kutuphane:'Dersler',ders:'Ders oynatıcı',program:'Program',kamp:'Kamplar',profil:'Profil',bildirim:'Bildirimler',asistan:'DD Asistan'};
+  var SEKMELER=['bugun','kutuphane','program','kamp','profil'];
+  var SEKME_ESI={bugun:'bugun',kutuphane:'kutuphane',program:'program',kamp:'kamp',profil:'profil',ders:'kutuphane',hissettin:'bugun'};
+  var UST={ders:'kutuphane',canli:'bugun',hissettin:'bugun',asistan:'profil',bildirim:'profil'};
+  var KOYU={giris:1,canli:1,bildirim:1,ders:1};
+  var simdiki=null, yigin=[], telefon=false;
+  kok.classList.toggle('bagimsiz',bagimsiz);
+
+  /* ---------- yerleşim ---------- */
+  function yerlesim(){
+    var w=window.innerWidth,h=window.innerHeight,s,H=844,ust=0,kirp=0;
+    telefon=(w<=600&&h>=w);
+    kok.classList.toggle('telefon',telefon); kok.classList.toggle('masa',!telefon);
+    if(telefon){
+      s=w/390;
+      if(bagimsiz){ var g=parseFloat(getComputedStyle(probe).paddingTop)||0; ust=Math.max(0,g-54*s); }
+      else kirp=40;
+      H=(h-ust)/s;
+    } else {
+      var genis=(w>=980)?(w-400-76-80):(w-32);
+      s=Math.min(1,(h-(w>=980?48:80))/866,genis/412);
+    }
+    kok.style.setProperty('--s',s.toFixed(4)); kok.style.setProperty('--H',H.toFixed(1)+'px');
+    kok.style.setProperty('--ust',ust.toFixed(1)+'px'); kok.style.setProperty('--kirp',kirp+'px');
+    renkler();
+  }
+  function renkler(){
+    var renk=(simdiki&&KOYU[simdiki])?'#0F0F11':'#FFFFFF';
+    if(tema) tema.setAttribute('content',telefon?renk:'#F6F4F0');
+    govde.style.background=telefon?renk:'';
+  }
+  window.addEventListener('resize',yerlesim);
+  window.addEventListener('orientationchange',function(){setTimeout(yerlesim,250);});
+
+  /* ---------- gezinme ---------- */
+  var zamanlayici=null;
+  function git(ad,tur,gecmis){
+    if(!S[ad]||ad===simdiki) return;
+    var eski=simdiki?S[simdiki]:null, yeni=S[ad];
+    if(!tur) tur=(SEKMELER.indexOf(ad)>=0&&SEKMELER.indexOf(simdiki)>=0)?'sekme':'ileri';
+    if(azHareket||!eski) tur='yok';
+    clearTimeout(zamanlayici);
+    [].forEach.call(document.querySelectorAll('.sayfa'),function(s){s.classList.remove('cikan','a-gir-ileri','a-cik-ileri','a-gir-geri','a-cik-geri','a-gir-sekme');});
+    yeni.scrollTop=0; yeni.classList.add('aktif');
+    if(eski){
+      eski.classList.remove('aktif');
+      if(tur!=='yok'){
+        eski.classList.add('cikan'); if(tur!=='sekme') eski.classList.add('a-cik-'+tur);
+        yeni.classList.add('a-gir-'+tur);
+        zamanlayici=setTimeout(function(){eski.classList.remove('cikan','a-cik-'+tur);yeni.classList.remove('a-gir-'+tur);},tur==='sekme'?220:380);
+      }
+    }
+    simdiki=ad;
+    var es=SEKME_ESI[ad];
+    altSekme.classList.toggle('gorunur',!!es);
+    [].forEach.call(altSekme.querySelectorAll('a'),function(a){a.classList.toggle('on',a.getAttribute('data-git')===es);});
+    ev.querySelector('.ev-cizgi').classList.toggle('beyaz',!!KOYU[ad]);
+    [].forEach.call(document.querySelectorAll('.sayfa'),function(s){s.classList.toggle('acik-ust',!KOYU[s.getAttribute('data-ekran')]);});
+    [].forEach.call(document.querySelectorAll('.pn-liste button'),function(b){b.classList.toggle('aktif',b.getAttribute('data-hedef')===ad);});
+    document.title=ADLAR[ad]+' · Direct Dynamic prototipi';
+    renkler();
+    if(gecmis!==false){ history.pushState({ad:ad},'','#'+ad); yigin.push(ad); }
+    acildi(ad);
+  }
+  window.addEventListener('popstate',function(e){
+    var ad=(e.state&&e.state.ad)||(location.hash||'').slice(1); if(!S[ad]) return;
+    var i=yigin.lastIndexOf(ad,yigin.length-2), tur;
+    if(i>=0){ yigin.length=i+1; tur=(SEKMELER.indexOf(ad)>=0&&SEKMELER.indexOf(simdiki)>=0)?'sekme':'geri'; }
+    else { yigin.push(ad); tur=null; }
+    git(ad,tur,false);
+  });
+  function geri(){
+    if(yigin.length>1){ history.back(); return; }
+    var hedef=UST[simdiki]||'bugun';
+    git(hedef,'geri',false); history.replaceState({ad:hedef},'','#'+hedef); yigin=[hedef];
+  }
+  function kokeDon(ad){
+    var i=yigin.lastIndexOf(ad,yigin.length-2);
+    if(i>=0) history.go(i-(yigin.length-1)); else git(ad,'geri');
+  }
+
+  /* ---------- bildirim baloncuğu ve ipucu ---------- */
+  var tostZ=null;
+  function tost(m,sure){ tostEl.classList.toggle('ust',!SEKME_ESI[simdiki]); tostEl.textContent=m; tostEl.classList.add('acik'); clearTimeout(tostZ); tostZ=setTimeout(function(){tostEl.classList.remove('acik');},sure||2600); }
+  var ipZ=null;
+  function ipucu(){
+    var p=S[simdiki]; if(!p) return;
+    p.classList.remove('ipucu'); altSekme.classList.remove('ipucu'); void p.offsetWidth;
+    p.classList.add('ipucu'); altSekme.classList.add('ipucu');
+    clearTimeout(ipZ); ipZ=setTimeout(function(){p.classList.remove('ipucu');altSekme.classList.remove('ipucu');},950);
+  }
+
+  /* ---------- eylemler ---------- */
+  function G(ad,tur){return function(){git(ad,tur);};}
+  function T(m){return function(){tost(m);};}
+  function satir(yazi){return function(p){return [].filter.call(p.querySelectorAll('.sat'),function(s){var b=s.querySelector('b');return b&&b.textContent.trim()===yazi;});};}
+  function hepsi(p,sec){return [].slice.call(p.querySelectorAll(sec));}
+
+  // Bugün
+  function derseKatil(){ git('canli'); tost('1. aşamada Zoom açılır. Uygulama içinde canlı ders 2. aşamada.',3200); }
+  // Canlı ders
+  var canli={sn:32*60+14,faz:1,nota:2,z:null};
+  function canliCiz(){
+    var p=S.canli, dk=Math.floor(canli.sn/60), sn=canli.sn%60;
+    p.querySelector('.cn-sure').textContent=dk+':'+(sn<10?'0':'')+sn;
+    var al=canli.faz<4, say=al?4-canli.faz:8-canli.faz;
+    var cs=p.querySelector('.cn-say'); cs.querySelector('b').textContent=say; cs.querySelector('span').textContent=al?'nefes al':'nefes ver';
+    var et=p.querySelectorAll('.cn-etk span'); if(et.length===2){et[0].classList.toggle('su',al);et[1].classList.toggle('su',!al);}
+    hepsi(p,'.cn-n').forEach(function(n,i){n.classList.toggle('simdi',i===canli.nota);n.classList.toggle('sira',i>canli.nota);});
+  }
+  function canliBasla(){ canliDur(); canliCiz(); canli.z=setInterval(function(){
+    canli.sn++; canli.faz=(canli.faz+1)%8;
+    if(canli.faz===0){ canli.nota=(canli.nota+1)%S.canli.querySelectorAll('.cn-n').length; }
+    canliCiz();
+  },1000); }
+  function canliDur(){ if(canli.z){clearInterval(canli.z);canli.z=null;} }
+  function yuvarDegis(el){
+    var i=hepsi(S.canli,'.cn-yuv').indexOf(el); el.classList.toggle('ters'); var t=el.classList.contains('ters');
+    if(i===0){ el.setAttribute('aria-label',t?'Mikrofon açık':'Mikrofon kapalı'); tost(t?'Mikrofonun açık':'Mikrofonun kapalı'); }
+    else { el.setAttribute('aria-label',t?'Kamera kapalı':'Kamera açık'); tost(t?'Kameran kapalı':'Kameran açık'); }
+  }
+  // Hissettin mi?
+  var KELIME={'Duruş':['dağınık','gevşek','orta','dik','hizalı'],'Nefes':['kısa','sığ','orta','düzenli','derin'],'Enerji':['düşük','yorgun','orta','dinç','canlı']};
+  function olcekAyarla(kayd,x){
+    var r=kayd.getBoundingClientRect(), o=Math.max(0,Math.min(1,(x-r.left)/r.width)), k=Math.round(o*4);
+    kayd.querySelector('.dolu').style.width=(k*25)+'%'; kayd.querySelector('.nota').style.left=(k*25)+'%';
+    var ol=kayd.closest('.olcek'), h3=ol&&ol.querySelector('h3'), dg=ol&&ol.querySelector('.deger');
+    if(h3&&dg&&KELIME[h3.textContent.trim()]) dg.textContent=KELIME[h3.textContent.trim()][k];
+  }
+  function olcekKur(){
+    hepsi(S.hissettin,'.kayd').forEach(function(k){
+      var surukle=false;
+      k.addEventListener('pointerdown',function(e){surukle=true;olcekAyarla(k,e.clientX);try{k.setPointerCapture(e.pointerId);}catch(_){}});
+      k.addEventListener('pointermove',function(e){if(surukle) olcekAyarla(k,e.clientX);});
+      k.addEventListener('pointerup',function(){surukle=false;}); k.addEventListener('pointercancel',function(){surukle=false;});
+    });
+  }
+  function kaydet(){
+    tost('Günlüğe kaydedildi. Bu haftanın 3. dersi tamam.');
+    var b=S.bugun.querySelector('.bg-hbas .mono b'); if(b) b.textContent='3';
+    var n=S.bugun.querySelector('.bg-not.bugun'); if(n) n.classList.add('tamam');
+    setTimeout(function(){kokeDon('bugun');},700);
+  }
+  function girdiAc(kap,yer,ph,cb){
+    var var_=kap.querySelector('input'); if(var_){var_.focus();return var_;}
+    var inp=document.createElement('input'); inp.type='text'; inp.placeholder=ph; inp.setAttribute('enterkeyhint','send');
+    yer.parentNode.replaceChild(inp,yer); inp.focus();
+    if(cb) inp.addEventListener('input',function(){cb(inp.value);});
+    return inp;
+  }
+  function notAlani(el){ var sp=el.querySelector('span'); if(sp||el.querySelector('input')) girdiAc(el,sp,'Bugün bedeninde ne fark ettin?'); }
+  // Dersler
+  var kt={seviye:'Tümü',malzeme:[],ara:''};
+  function hapSec(el){
+    var sira=el.parentElement, cok=sira.classList.contains('kt-akan'), y=el.textContent.trim();
+    if(cok){ el.classList.toggle('dolu'); kt.malzeme=hepsi(sira,'.hap.dolu').map(function(h){return h.textContent.trim();}); }
+    else { hepsi(sira,'.hap').forEach(function(h){h.classList.toggle('dolu',h===el);}); kt.seviye=y; }
+    ktSuz();
+  }
+  function kucuk(s){return (s||'').toLocaleLowerCase('tr');}
+  function ktSuz(){
+    var p=S.kutuphane, kac=0;
+    hepsi(p,'.kt-ders').forEach(function(d){
+      var t=kucuk(d.textContent), ok=true;
+      if(kt.seviye!=='Tümü'){ var hedef=kt.seviye==='2 devam'?'2 devam':kt.seviye+'. seviye'; ok=t.indexOf(hedef)>=0; }
+      kt.malzeme.forEach(function(m){ if(t.indexOf(kucuk(m))<0) ok=false; });
+      if(kt.ara&&t.indexOf(kucuk(kt.ara))<0) ok=false;
+      d.style.display=ok?'':'none'; if(ok) kac++;
+    });
+    var bos=p.querySelector('.kt-bos'), liste=p.querySelector('.kt-liste');
+    if(!kac&&!bos&&liste){ bos=document.createElement('p'); bos.className='kt-bos'; bos.textContent='Bu seçimde örnek ders yok. Gerçek uygulamada bütün arşiv burada listelenir.'; liste.appendChild(bos); }
+    if(bos) bos.style.display=kac?'none':'';
+  }
+  function aramaAc(el){
+    var yer=null; [].forEach.call(el.childNodes,function(n){if(n.nodeType===3&&n.textContent.trim()) yer=n;});
+    if(!yer&&!el.querySelector('input')) return;
+    girdiAc(el,yer,'Ders, hareket ya da malzeme ara',function(v){kt.ara=v.trim();ktSuz();});
+  }
+  // Ders oynatıcı
+  var ders={t:552,son:2700,z:null,b:[[0,360],[360,1800],[1800,2220],[2220,2700]],ikon:null};
+  function sure(t){var d=Math.floor(t/60),s=Math.floor(t%60);return (d<10?'0':'')+d+':'+(s<10?'0':'')+s;}
+  function dersCiz(){
+    var p=S.ders, t=ders.t, cur=0;
+    p.querySelector('.ds-zaman span').textContent=sure(t);
+    var dil=p.querySelectorAll('.ds-cubuk i'), lis=p.querySelectorAll('.ds-bolum li');
+    ders.b.forEach(function(b,i){
+      if(t>=b[0]) cur=i;
+      var o=Math.max(0,Math.min(1,(t-b[0])/(b[1]-b[0]))), d=dil[i]; if(!d) return;
+      var bb=d.querySelector('b'); if(!bb){bb=document.createElement('b');d.appendChild(bb);} bb.style.width=(o*100)+'%';
+    });
+    [].forEach.call(dil,function(d,i){d.classList.toggle('su',i===cur);});
+    [].forEach.call(lis,function(l,i){l.classList.toggle('su',i===cur);});
+    var tut=p.querySelector('.ds-tut'); if(tut) tut.style.left=(t/ders.son*100)+'%';
+  }
+  function oynat(){
+    var p=S.ders, kok_=p.querySelector('.e-app-ders'), dg=p.querySelector('.ds-oyn');
+    if(!ders.ikon) ders.ikon=dg.innerHTML;
+    if(ders.z){ dersDur(); return; }
+    if(ders.t>=ders.son) ders.t=0;
+    kok_.classList.add('oynuyor'); dg.classList.add('dur'); dg.setAttribute('aria-label','Duraklat');
+    dg.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
+    ders.z=setInterval(function(){ ders.t=Math.min(ders.son,ders.t+1); dersCiz(); if(ders.t>=ders.son){dersDur();tost('Ders bitti. Günlüğüne not düşebilirsin.');} },250);
+  }
+  function dersDur(){
+    if(ders.z){clearInterval(ders.z);ders.z=null;}
+    var p=S.ders, dg=p.querySelector('.ds-oyn'); p.querySelector('.e-app-ders').classList.remove('oynuyor');
+    if(ders.ikon){dg.innerHTML=ders.ikon;} dg.classList.remove('dur'); dg.setAttribute('aria-label','Oynat');
+  }
+  function bolumSec(el){ var i=hepsi(S.ders,'.ds-bolum li').indexOf(el); if(i>=0){ders.t=ders.b[i][0];dersCiz();} }
+  function hareketSec(el){ hepsi(S.ders,'.ds-hareket li').forEach(function(l){l.classList.toggle('su',l===el);}); }
+  function cubukSar(el,e){ var r=el.getBoundingClientRect(); ders.t=Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*ders.son); dersCiz(); }
+  // Program
+  var GUN=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+  function gunSec(el){
+    hepsi(S.program,'.takvim .g').forEach(function(g){g.classList.toggle('sec',g===el);});
+    var hafta=el.parentElement, i=hepsi(hafta,'.g').indexOf(el), gun=el.querySelector('em').textContent.trim();
+    var ay=(gun==='30'&&!hafta.previousElementSibling.classList.contains('hafta'))?'Kasım':'Aralık';
+    var m=el.querySelector('.m'), c=m?m.className:'', ne='Bu gün ders yok';
+    if(/\bm d\b/.test(c)) ne='Ders yapıldı'; else if(/\bm s\b/.test(c)) ne='Canlı ders'; else if(/\bm ad\b/.test(c)) ne='Anatomi oturumu yapıldı'; else if(/\bm a\b/.test(c)) ne='Anatomi oturumu · 11:00 · Zoom';
+    tost(gun+' '+ay+' '+(GUN[i]||'')+(el.classList.contains('bugun')?' · bugün':'')+' · '+ne);
+  }
+  function hatirlat(el){ el.classList.toggle('acik'); tost(el.classList.contains('acik')?'Hatırlatma kuruldu: oturumdan 30 dk önce.':'Hatırlatma kaldırıldı.'); }
+  // Kamplar
+  function kampSuz(el){
+    var p=S.kamp; hepsi(p,'.suzgec .hap').forEach(function(h){h.classList.toggle('dolu',h===el);});
+    var y=el.textContent.trim(), kamp=p.querySelector('article.kamp'), ws=p.querySelector('.ws');
+    if(kamp) kamp.style.display=(y==='Workshop')?'none':'';
+    if(ws){ ws.style.display=(y==='Kamp')?'none':''; ws.style.top=(y==='Workshop')?'166px':''; }
+  }
+  function wsAc(el){ var b=el.querySelector('b'); tost((b?b.textContent.trim()+' workshop\'u: ':'')+'ayrıntı ve ön kayıt sayfası açılır.'); }
+  // Profil
+  function dilSec(el){ hepsi(S.profil,'.dil i').forEach(function(i){i.classList.toggle('on',i===el);}); tost(el.textContent.trim()==='EN'?'Dil: English. Prototipte metinler Türkçe kalır.':'Dil: Türkçe'); }
+  // DD Asistan
+  var CEVAP={
+    'Daha hafif bir hareket':['Daha hafif bir hareket var mı?','<p>Ağrı varken yeni bir hareket önermem. Ağrı geçince kayıtlı dersteki hazırlık bölümünden başlayabilirsiniz.</p><p>İsterseniz sorunuzu Deniz Hanım\'a iletebilirim.</p>'],
+    'Ağrım sürüyor':['Ağrım sürüyor.','<p>Egzersize ara verin ve bir hekime ya da fizyoterapiste danışın.</p><p>Ben yapay zekâ asistanıyım; tanı koymam, tedavi önermem.</p>']
+  };
+  function balon(sinif,ic){
+    var alan=S.asistan.querySelector('.uyg-ic'), d=document.createElement(sinif==='ben'?'p':'div');
+    d.className='b '+sinif; if(sinif==='ben') d.textContent=ic; else d.innerHTML=ic; alan.appendChild(d); return d;
+  }
+  function yanitla(soru,cevap){
+    balon('ben',soru);
+    var y=balon('o yaziyor','<i></i><i></i><i></i>');
+    setTimeout(function(){ y.parentNode&&y.parentNode.removeChild(y); balon('o',cevap+'<small class="ornek">örnek yanıt</small>'); },950);
+  }
+  function hizliCevap(el){
+    var y=el.textContent.trim();
+    if(y==='Bölümü aç'){ git('ders'); return; }
+    if(CEVAP[y]){ yanitla(CEVAP[y][0],CEVAP[y][1]); el.parentNode.removeChild(el); }
+  }
+  function yazAc(el){ var sp=el.querySelector('span'); var inp=(sp||el.querySelector('input'))?girdiAc(el,sp,'Mesaj yazın'):null;
+    if(inp&&!inp._bagli){ inp._bagli=1; inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();gonder();}}); } }
+  function gonder(){
+    var inp=S.asistan.querySelector('.yaz input'); if(!inp||!inp.value.trim()){ yazAc(S.asistan.querySelector('.yaz .alan')); return; }
+    var v=inp.value.trim(); inp.value='';
+    yanitla(v,'<p>Bu bir prototip. Gerçek uygulamada DD Asistan sorunuzu Direct Dynamic ders ve kitap içeriğine göre yanıtlar; ağrı ya da sağlık sorununda hekime yönlendirir.</p>');
+  }
+
+  var EYLEM={
+    giris:[['.gr-dugmeler .btn',function(){ git('bugun','ileri'); tost('Örnek hesapla giriş yapıldı: Zeynep, 2. seviye'); }]],
+    bugun:[['.bg-katil .btn',derseKatil],['.bg-kitap',G('ders')],['.bg-profil',G('profil','sekme')],['.bg-hafta',G('program','sekme')]],
+    canli:[['.cn-cik',function(){ canliDur(); git('hissettin'); }],['.cn-yuv',yuvarDegis]],
+    hissettin:[['.uyg-ust .geri',geri],['.uyg-ust .btn',kaydet],['.kayd',function(el,e){ olcekAyarla(el,e.clientX); }],
+               ['.anahtar',T('İsteğe bağlı ölçüm 2. aşamada. Açmadan önce açık rıza metni gösterilir.')],['.not-alan',notAlani]],
+    kutuphane:[['.kt-devam',G('ders')],['.kt-ders',G('ders')],['.kt-kay .hap',hapSec],['.kt-ara',aramaAc],
+               ['.kt-indir',T('Listende 3 ders var. Çevrimdışı indirme 2. aşamada.')],['.kt-lbas span',T('Prototipte 4 örnek ders var; tam liste gerçek arşivden gelir.')]],
+    ders:[['.ds-ust span:first-child',geri],['.ds-ust span:last-child',T('Tam ekran: telefonu yan çevirince video büyür.')],['.ds-oyn',oynat],
+          ['.ds-bolum li',bolumSec],['.ds-hareket li',hareketSec],['.ds-cubuk',cubukSar],
+          ['.ds-dug .btn:first-child',T('Çevrimdışı indirme 2. aşamada.')],['.ds-dug .btn:nth-child(2)',T('Not ekranı açılır; notların profilinde saklanır.')]],
+    program:[['.takvim .g',gunSec],['.anatomi .yuvar',hatirlat]],
+    kamp:[['.suzgec .hap',kampSuz],['.kamp .btn',T('Ön kaydın alındı. Ekip seninle iletişime geçecek (örnek).')],['.ws-satir',wsAc],['.ws-ust span',T('Bütün workshoplar listelenir.')]],
+    profil:[[satir('Yardım'),G('asistan')],[satir('Bildirimler'),G('bildirim')],[satir('Seviye geçmişi'),G('program','sekme')],
+            [satir('Ödemeler'),T('Ödeme geçmişi ve faturalar burada listelenir.')],[satir('Kitaplarım'),T('Satın aldığın kitaplar burada açılır.')],
+            [satir('Gizlilik ve izinler'),T('KVKK aydınlatma metni ve izin tercihlerin burada.')],['.dil i',dilSec],
+            ['.uyelik .btn',T('Yenileme ödeme adımına gider (prototipte kapalı).')],['.duzenle',T('Profil düzenleme (prototipte kapalı).')]],
+    bildirim:[['.cam-k.b1',function(){ git('bugun','ileri'); }],['.cam-k.b2',G('hissettin')],['.widget',G('program')]],
+    asistan:[['.uyg-ust .geri',geri],['.grup .ders',G('ders')],['.ilet .btn',T('Sorunuz Deniz Hanım\'ın ekibine iletildi (örnek).')],
+             ['.hizli a',hizliCevap],['.yaz .alan',yazAc],['.yaz .gonder',gonder],['.uyg-ust .bilgi',T('DD Asistan yöntem ve hareket sorularını yanıtlar; tanı koymaz, tedavi önermez.')]]
+  };
+  var ISLEV=new Map();
+  Object.keys(EYLEM).forEach(function(ad){
+    var p=S[ad]; if(!p) return;
+    EYLEM[ad].forEach(function(k){
+      var els=(typeof k[0]==='function')?k[0](p):p.querySelectorAll(k[0]);
+      [].forEach.call(els,function(el){ ISLEV.set(el,k[1]); el.setAttribute('data-eylem',''); if(!/^(A|BUTTON|INPUT)$/.test(el.tagName)){el.setAttribute('role','button');} el.setAttribute('tabindex','0'); });
+    });
+  });
+  olcek.addEventListener('click',function(e){
+    if(e.target.closest('input,textarea')) return;
+    var el=e.target.closest('[data-eylem],[data-git]');
+    if(el&&olcek.contains(el)){
+      e.preventDefault();
+      if(ISLEV.has(el)){ ISLEV.get(el)(el,e); return; }
+      var hedef=el.getAttribute('data-git'); if(hedef) git(hedef,altSekme.contains(el)?'sekme':null);
+      return;
+    }
+    ipucu();
+  });
+  olcek.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-eylem],[data-git]')&&!e.target.matches('input')){ e.preventDefault(); e.target.click(); }
+  });
+  [].forEach.call(altSekme.querySelectorAll('a'),function(a){a.setAttribute('href','#'+a.getAttribute('data-git'));});
+
+  function acildi(ad){
+    if(ad!=='ders') dersDur();
+    if(ad==='canli') canliBasla(); else canliDur();
+  }
+
+  /* ---------- panel ---------- */
+  [].forEach.call(document.querySelectorAll('.pn-liste button'),function(b){ b.addEventListener('click',function(){ git(b.getAttribute('data-hedef')); }); });
+  var kop=document.getElementById('kopyala');
+  if(kop) kop.addEventListener('click',function(){
+    var u=location.href.split('#')[0];
+    var bitti=function(){kop.textContent='Kopyalandı';setTimeout(function(){kop.textContent='Bağlantıyı kopyala';},1800);};
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(bitti,function(){prompt('Bağlantı:',u);});
+    else prompt('Bağlantı:',u);
+  });
+
+  /* ---------- canlı saat (ana ekrandan açılınca açık ekranlarda) ---------- */
+  function saat(){ if(!bagimsiz) return; var d=new Date(), s=d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();
+    [].forEach.call(document.querySelectorAll('.sayfa .durum>span:first-child'),function(x){x.textContent=s;}); }
+  saat(); setInterval(saat,20000);
+
+  /* ---------- başlangıç ---------- */
+  olcekKur(); dersCiz();
+  yerlesim();
+  var ilk=(location.hash||'').slice(1); if(!S[ilk]) ilk='giris';
+  git(ilk,'yok',false); history.replaceState({ad:ilk},'','#'+ilk); yigin=[ilk];
+  try{
+    if(!localStorage.getItem('dd-proto-ipucu')){
+      setTimeout(function(){ tost('Dokunarak gezin. Boş bir yere dokunursan tıklanabilir yerler yanar.',4200); ipucu(); },700);
+      localStorage.setItem('dd-proto-ipucu','1');
+    }
+  }catch(_){}
+})();
+</script>
+</body>
+</html>
