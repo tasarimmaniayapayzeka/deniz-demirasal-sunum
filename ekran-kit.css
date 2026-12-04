@@ -1,0 +1,82 @@
+/* ==========================================================
+   EKRAN KİTİ — yeni site ve uygulama ekranları (önerilen yön A · "Bedenin bestesi")
+   Beyaz zemin, siyah ince porte çizgileri, siyah-beyaz portre, tek vurgu yelken pembesi.
+   Tüm ekran parçaları bu sınıfları kullanır; kendi stilleri .e-<ad> önekiyle yazılır.
+   ========================================================== */
+.dd{--ink:#111111;--paper:#FFFFFF;--mist:#F3F1ED;--sand:#E9E4DC;--line:#E4E0D8;--grey:#77736B;--pink:#C81E63;--pink-soft:#FBE3EC;--night:#0F0F11;
+  font:400 16px/1.55 'Albert Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);position:relative;overflow:hidden;-webkit-font-smoothing:antialiased;text-align:left}
+.dd *{box-sizing:border-box}
+.dd img{display:block;max-width:100%;height:auto}
+.dd h1,.dd h2,.dd h3,.dd h4{font-family:'Bellefair',serif;font-weight:400;margin:0;color:var(--ink);letter-spacing:-.005em}
+.dd p{margin:0 0 .8em}
+.dd .mono{font-family:'Red Hat Mono',monospace}
+.dd .soluk{color:var(--grey)}
+.dd .pembe{color:var(--pink)}
+/* porte: 5 ince çizgi (bölüm ayırıcı ya da süs) */
+.dd .porte{height:41px;background:repeating-linear-gradient(to bottom,var(--ink) 0 1px,transparent 1px 10px);opacity:.9}
+.dd .porte.ince{opacity:.18}
+.dd .porte.beyaz{background:repeating-linear-gradient(to bottom,#fff 0 1px,transparent 1px 10px)}
+/* düğmeler */
+.dd .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:600 15px/1 'Albert Sans',sans-serif;letter-spacing:.01em;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap}
+.dd .btn.pembe{background:var(--pink);border-color:var(--pink);color:#fff}
+.dd .btn.cizgi{background:transparent;color:var(--ink)}
+.dd .btn.beyaz{background:#fff;border-color:#fff;color:var(--ink)}
+.dd .btn.k{height:40px;padding:0 18px;font-size:14px}
+/* hap */
+.dd .hap{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font:500 12.5px/1 'Red Hat Mono',monospace;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.dd .hap.dolu{background:var(--ink);border-color:var(--ink);color:#fff}
+.dd .hap.pembe{background:var(--pink-soft);border-color:#F3BED1;color:#9E1449}
+/* kart */
+.dd .kart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.dd .kart.sis{background:var(--mist);border-color:transparent}
+.dd .kart.gece{background:var(--night);border-color:var(--night);color:#fff}
+.dd .kart.gece h3,.dd .kart.gece h2{color:#fff}
+/* foto */
+.dd .ft{position:relative;overflow:hidden;background:var(--sand)}
+.dd .ft img{width:100%;height:100%;object-fit:cover}
+.dd .ft.sb img{filter:grayscale(1) contrast(1.05)}
+/* ilerleme çubuğu ve halka */
+.dd .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.dd .bar i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.dd .bar.pembe i{background:var(--pink)}
+/* DirectDYNAMIC yazı işareti (logo yeniden çizimi; asıl vektör müşteriden istenecek) */
+.dd .ddlogo{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font:300 18px/1 'Albert Sans',sans-serif;letter-spacing:.01em}
+.dd .ddlogo svg{width:30px;height:20px;flex:none}
+.dd .ddlogo b{font-weight:500;letter-spacing:.04em}
+.dd .ddlogo sup{font-size:9px;margin-left:1px}
+
+/* ---------- telefon ekranı ortakları (390×844) ---------- */
+.dd.tel-e{width:390px;height:844px}
+.dd .durum{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:16px 30px 0 34px;font:600 16px/1 'Albert Sans',sans-serif;z-index:40;color:var(--ink)}
+.dd .durum.beyaz{color:#fff}
+.dd .durum .sag{display:flex;gap:6px;align-items:center}
+.dd .durum .sinyal{width:18px;height:11px;background:linear-gradient(to right,currentColor 0 3px,transparent 3px 5px,currentColor 5px 8px,transparent 8px 10px,currentColor 10px 13px,transparent 13px 15px,currentColor 15px 18px);clip-path:polygon(0 75%,22% 75%,22% 50%,38% 50%,38% 30%,55% 30%,55% 8%,72% 8%,72% 0,100% 0,100% 100%,0 100%)}
+.dd .durum .wifi{width:16px;height:11px;border-radius:16px 16px 0 0;background:currentColor;clip-path:polygon(50% 100%,0 25%,100% 25%)}
+.dd .durum .pil{width:25px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative;opacity:.95}
+.dd .durum .pil::after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1.5px}
+.dd .uyg-ust{position:absolute;top:54px;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:30}
+.dd .uyg-ic{position:absolute;top:110px;left:0;right:0;bottom:86px;overflow:hidden;padding:0 22px}
+/* alt sekme çubuğu: Bugün · Dersler · Program · Kamplar · Profil */
+.dd .sekme{position:absolute;left:0;right:0;bottom:0;height:86px;padding:10px 14px 26px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:45}
+.dd .sekme a{display:flex;flex-direction:column;align-items:center;gap:5px;font:500 11px/1 'Albert Sans',sans-serif;color:var(--grey);text-decoration:none}
+.dd .sekme a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}
+.dd .sekme a.on{color:var(--ink)}
+.dd .sekme a.on::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--pink);margin-top:1px}
+.dd .ev-cizgi{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:5px;background:var(--ink);z-index:50}
+.dd .ev-cizgi.beyaz{background:#fff}
+
+/* ---------- site ekranı ortakları (1440 genişlik) ---------- */
+.dd.site-e{width:1440px}
+.dd.mob-e{width:390px}
+.dd .ust-menu{height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;border-bottom:1px solid var(--line);background:#fff}
+.dd .ust-menu nav{display:flex;gap:34px;font:500 15px 'Albert Sans',sans-serif}
+.dd .ust-menu nav a{color:var(--ink);text-decoration:none}
+.dd .ust-menu .logo{height:44px;width:auto}
+.dd .kap{max-width:1312px;margin:0 auto;padding:0 64px}
+.dd .alt-bilgi{background:var(--night);color:#cfcac2;padding:64px;font-size:14px}
+/* sunum stillerinin ekranlara sızmasını engelle (.gece b, .gece p vb.) */
+.dd b,.dd strong{color:inherit;font-weight:600}
+.dd p,.dd li,.dd span,.dd a{color:inherit}
+.dd ul,.dd ol{margin:0;padding:0;list-style:none}
+.dd table{border-collapse:collapse}
+.dd .kart.gece b,.dd .kart.gece strong{color:#fff}
