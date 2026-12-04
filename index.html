@@ -1407,6 +1407,12 @@
 <li><a href="#sorular"><span class="n">14</span><span class="c"></span><span class="ad">Sorular</span></a></li>
 <li><a href="#yontem"><span class="n">15</span><span class="c"></span><span class="ad">Nasıl hazırladık</span></a></li>
 </ol></nav>
+<button class="bolum-dugme" id="bolumDugme" type="button" aria-controls="bolumPanel" aria-expanded="false"><span>Bölümler</span><span class="bd-no" id="bolumNo">00</span></button>
+<div class="bolum-perde" id="bolumPerde" hidden></div>
+<div class="bolum-panel" id="bolumPanel" role="dialog" aria-modal="true" aria-label="Bölümler" hidden>
+  <div class="bp-ust"><b>Bölümler</b><button type="button" class="bp-kapat" id="bolumKapat">Kapat</button></div>
+  <ol id="bolumListe"></ol>
+</div>
 <main>
 <style>
 #kapak{padding:40px 0 36px;background:radial-gradient(70% 60% at 72% 42%,#1d1a1c 0%,var(--gece) 62%)}
@@ -1423,6 +1429,8 @@
 #kapak .kapak-alt{align-items:center}
 @media print{#kapak .kaydir-ipucu,#kapak .ekranda{display:none}}
 @media (max-width:1180px){#kapak .ekranda{display:none}}
+#kapak .mobilde{display:none}
+@media screen and (max-width:1180px){#kapak .mobilde{display:inline}}
 @media (max-width:980px){#kapak .kapak-sag{height:420px;transform:scale(.62);transform-origin:top left;width:160%}}
 </style>
 <section class="bolum gece kapak-b" id="kapak" data-baslik="Kapak">
@@ -1576,7 +1584,7 @@
   </div>
   <div class="kapak-alt">
     <span>Hazırlayan: TasarımMania</span>
-    <span>16 bölüm<span class="ekranda"> · soldaki çizgiler içindekiler</span></span>
+    <span>16 bölüm<span class="ekranda"> · soldaki çizgiler içindekiler</span><span class="mobilde"> · içindekiler sağ alttaki düğmede</span></span>
     <span>Ekranlardaki kişi adları, tarihler ve saatler örnektir</span>
     <span class="kaydir-ipucu">Aşağı kaydırın</span>
   </div>
@@ -6928,10 +6936,32 @@
   var bolumler=[].slice.call(document.querySelectorAll('main>section[id]'));
   var linkler=[].slice.call(document.querySelectorAll('.ray a'));
   var ray=document.getElementById('ray'),il=document.getElementById('ilerleme');
+  // telefon ve tablet: rayın yerine "Bölümler" düğmesi ve açılan liste
+  var bd=document.getElementById('bolumDugme'),bp=document.getElementById('bolumPanel'),bperde=document.getElementById('bolumPerde');
+  var bno=document.getElementById('bolumNo'),bliste=document.getElementById('bolumListe'),plinkler=[];
+  if(bd&&bp&&bperde&&bliste){
+    linkler.forEach(function(a){
+      var li=document.createElement('li'),b=document.createElement('a'),n=document.createElement('span'),t=document.createElement('span');
+      b.href=a.getAttribute('href'); n.className='n'; n.textContent=a.querySelector('.n').textContent; t.textContent=a.querySelector('.ad').textContent;
+      b.appendChild(n); b.appendChild(t); li.appendChild(b); bliste.appendChild(li); plinkler.push(b);
+    });
+    var bac=function(){
+      bp.hidden=false; bperde.hidden=false; bd.setAttribute('aria-expanded','true');
+      var ak=bliste.querySelector('a.aktif')||plinkler[0];
+      if(ak){bliste.scrollTop=Math.max(0,ak.offsetTop-bliste.clientHeight/2); try{ak.focus({preventScroll:true});}catch(h){}}
+    };
+    var bkapa=function(geri){bp.hidden=true; bperde.hidden=true; bd.setAttribute('aria-expanded','false'); if(geri) bd.focus();};
+    bd.addEventListener('click',function(){if(bp.hidden) bac(); else bkapa(true);});
+    bperde.addEventListener('click',function(){bkapa(true);});
+    document.getElementById('bolumKapat').addEventListener('click',function(){bkapa(true);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!bp.hidden) bkapa(true);});
+    bliste.addEventListener('click',function(e){if(e.target.closest('a')) bkapa(false);});
+  }
   function guncelle(){
     var y=window.scrollY+window.innerHeight*.35,aktif=bolumler[0];
     bolumler.forEach(function(b){if(b.offsetTop<=y) aktif=b;});
     linkler.forEach(function(a){a.classList.toggle('aktif',a.getAttribute('href')==='#'+aktif.id);});
+    plinkler.forEach(function(a){var on=a.getAttribute('href')==='#'+aktif.id; a.classList.toggle('aktif',on); if(on&&bno) bno.textContent=a.querySelector('.n').textContent;});
     if(ray) ray.classList.toggle('koyu',aktif.classList.contains('gece'));
     var h=document.documentElement.scrollHeight-window.innerHeight; il.style.width=(h>0?window.scrollY/h*100:0)+'%';
   }
